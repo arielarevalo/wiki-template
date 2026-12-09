@@ -1,0 +1,4 @@
+# The seals on the text of a person. Rules: scripts/seal.py and SPEC.md.
+# A line is added. A line is never changed or removed. An agent never adds a `reseal` or a `retire` line.
+# at	kind	sha256	path	note
+2026-12-09T03:36:04Z	seal	73fb02d144bcd9818cc496b603183c3eae194ed50e0d2341ad064c17cba1fe18	context/statements/2026-03-why-i-started.md	

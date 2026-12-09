@@ -1,0 +1,50 @@
+name: Check
+
+# Runs `scripts/check.py`: the OKF validator on the bundle, the kinds, the
+# links, the sources, the derived blocks, the seals on the text of a person,
+# the board, the divide between SPEC.md and the bindings, and Linear.
+# The run fails if one check fails. For the OKF validator, an error and a
+# warning both fail. The commit of the validator is in `scripts/check.py`.
+#
+# The check of Linear compares the pages with the workspace only when the
+# repository has the secret LINEAR_API_KEY. With no secret it shows a notice.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The seal check reads the ledger of the commit before the push.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: python -m pip install --quiet pyyaml==6.0.3
+
+      - name: Run each check
+        env:
+          # The seal ledger of this push is compared with the ledger before the push.
+          SEAL_BASE: ${{ github.event_name == 'push' && github.event.before || format('origin/{0}', github.base_ref) }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+        run: python scripts/check.py

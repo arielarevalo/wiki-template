@@ -1,0 +1,113 @@
+# The bindings that a script reads, and the schema of the bundle.
+# SPEC.md holds the rules. AGENTS.md shows these values in a generated table.
+# scripts/new.py mints a page from a kind. scripts/check.py enforces the kinds.
+
+title: "Robin's garden notes"
+description: "An example bundle: one person studies which plants the bees of a city garden prefer. Use it to see each kind of page before you write your own."
+owner: "human:robin"
+owner_name: "Robin"
+bundle: context
+producer: ctx                 # an extension key is x-ctx-<name>
+linear:
+  workspace: example          # the URL key of the Linear workspace
+
+# Keys of a kind:
+#   type       the value of `type` in the frontmatter of a page of this kind
+#   group      world | inquiry | work | made | upkeep. Only for the index
+#   holds      one line: what one page of this kind is
+#   authority  owner: the page changes only on a statement of the owner
+#   writer     person: only a person writes the text, and each page has a seal
+#   linear     initiative | project: the page is bound to that Linear object
+#   part_type  the `type` of a second Markdown file in the directory of a page
+#   instance   true: this instance added the kind. SPEC.md does not name it
+kinds:
+  people:
+    type: Person
+    group: world
+    holds: "One person"
+  organizations:
+    type: Organization
+    group: world
+    holds: "One organization: a group, an institution, a company"
+  concepts:
+    type: Concept
+    group: world
+    holds: "One idea, with its definition"
+  sources:
+    type: Source
+    group: world
+    holds: "One external work, cited or not: a paper, a book, a post, a document"
+
+  aims:
+    type: Aim
+    group: inquiry
+    authority: owner
+    holds: "One thing that the owner pursues, and why"
+  programmes:
+    type: Programme
+    group: inquiry
+    authority: owner
+    holds: "One organized inquiry: its aims, its positions, its questions in order, its target"
+  questions:
+    type: Question
+    group: inquiry
+    authority: owner
+    holds: "One thing that the owner wants to find out, and what would answer it"
+  positions:
+    type: Position
+    group: inquiry
+    authority: owner
+    holds: "One thing that the owner holds true, with its grounds"
+  methods:
+    type: Method
+    group: inquiry
+    authority: owner
+    holds: "One way in which the owner inquires, and what counts as evidence"
+  decisions:
+    type: Decision
+    group: inquiry
+    authority: owner
+    holds: "One choice that no session resolved, open or made, with the arguments"
+
+  initiatives:
+    type: Initiative
+    group: work
+    linear: initiative
+    holds: "The thick side of one Linear initiative: what is wanted and why"
+  projects:
+    type: Project
+    group: work
+    linear: project
+    holds: "The thick side of one Linear project: scope, approach, what was learned"
+
+  kits:
+    type: Kit
+    group: made
+    part_type: Kit File
+    holds: "One small working directory that is not worth a repository"
+  notes:
+    type: Note
+    group: made
+    holds: "Working text of an agent: research, observations, preparation"
+  statements:
+    type: Statement
+    group: made
+    writer: person
+    holds: "Text that a person wrote, word for word"
+  drafts:
+    type: Draft
+    group: made
+    holds: "One message before it is sent"
+  deliverables:
+    type: Deliverable
+    group: made
+    holds: "One thing that goes out to a reader"
+  procedures:
+    type: Procedure
+    group: made
+    holds: "Steps that an agent runs"
+
+  intakes:
+    type: Intake
+    group: upkeep
+    holds: "One source that a sweep reads, with its watermark"

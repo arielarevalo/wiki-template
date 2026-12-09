@@ -1,0 +1,29 @@
+# The copy of the OKF validator, and other things that a script gets
+.cache/
+
+# Secrets. A key is never in a file of this repository
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+build/
+
+# Local settings of an agent
+.claude/settings.local.json
+
+# Systems
+.DS_Store
