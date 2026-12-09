@@ -6,8 +6,8 @@ tags: [example, kit, spring-transect-survey]
 status: stable
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - methods/timed-transect-count.md
-  - projects/spring-transect-survey.md
+  - /methods/timed-transect-count.md
+  - /projects/spring-transect-survey.md
 ---
 
 # Transect counting

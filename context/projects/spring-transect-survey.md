@@ -7,10 +7,10 @@ status: stable
 resource: https://linear.app/example/project/spring-transect-survey-9f8e7d6c5b4a
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - deliverables/spring-survey-report/spring-survey-report.md
-  - kits/transect-counting/transect-counting.md
-  - notes/2026-04-first-count-observations/2026-04-first-count-observations.md
-  - programmes/pollinator-preference.md
+  - /deliverables/spring-survey-report/spring-survey-report.md
+  - /kits/transect-counting/transect-counting.md
+  - /notes/2026-04-first-count-observations/2026-04-first-count-observations.md
+  - /programmes/pollinator-preference.md
 ---
 
 # Spring transect survey

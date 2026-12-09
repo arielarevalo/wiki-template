@@ -10,9 +10,9 @@ sources:
     title: "Planting guide for public gardens"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - decisions/which-beds-to-replant.md
-  - drafts/email-to-parks-department.md
-  - sources/parks-planting-guide/parks-planting-guide.md
+  - /decisions/which-beds-to-replant.md
+  - /drafts/email-to-parks-department.md
+  - /sources/parks-planting-guide/parks-planting-guide.md
 ---
 
 # City parks department

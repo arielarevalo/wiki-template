@@ -7,8 +7,8 @@ status: stable
 resource: parks-planting-guide.pdf
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - notes/2026-04-first-count-observations/2026-04-first-count-observations.md
-  - organizations/city-parks-department.md
+  - /notes/2026-04-first-count-observations/2026-04-first-count-observations.md
+  - /organizations/city-parks-department.md
 ---
 
 # Planting guide for public gardens

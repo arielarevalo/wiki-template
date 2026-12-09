@@ -6,7 +6,7 @@ tags: [example, procedure, spring-transect-survey]
 status: stable
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - methods/timed-transect-count.md
+  - /methods/timed-transect-count.md
 ---
 
 # Weekly count

@@ -7,7 +7,7 @@ status: stable
 resource: https://linear.app/example/initiative/replant-the-south-beds-0a1b2c3d4e5f
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 x-wiki-linked-from:
-  - aims/a-garden-that-feeds-native-bees.md
+  - /aims/a-garden-that-feeds-native-bees.md
 ---
 
 # Replant the south beds

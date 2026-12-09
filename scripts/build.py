@@ -9,8 +9,8 @@ What it writes:
 1. The reverse links of each page, in two forms. A link is directed, and
    this is the reverse direction. A path field (`resource`, `superseded_by`,
    the `resource` of a source) counts as a link.
-   a. The frontmatter key `x-<producer>-linked-from`: the paths, below the
-      bundle root. This is the structured form.
+   a. The frontmatter key `x-<producer>-linked-from`: the paths, from the
+      bundle root, with the `/` at the start that OKF gives such a path. This is the structured form.
    b. "Linked from", between the markers `<!-- backlinks -->`, at the end of
       the page. The build makes it from the key, and from nothing else.
    In the same way it makes "In Linear", between the markers
@@ -55,7 +55,7 @@ def body_blocks(front, path, pages, cfg):
     here, out = os.path.dirname(path), ""
 
     def ref(item):
-        page = item.get("page")
+        page = str(item.get("page") or "").lstrip("/")
         return f"[{item['name']}]({os.path.relpath(page, here)})" if page in pages else f"[{item['name']}]({item['url']})"
 
     linear = front.get(ctx.derived_key(cfg, "linear"))
@@ -69,6 +69,7 @@ def body_blocks(front, path, pages, cfg):
             out += "\n<!-- linear -->\n## In Linear\n\n" + "\n".join(rows) + "\n<!-- /linear -->\n"
     linked = front.get(ctx.derived_key(cfg, "linked-from"))
     if isinstance(linked, list) and linked:
+        linked = [str(p).lstrip("/") for p in linked]  # a path from the bundle root, in the form of OKF
         name = lambda p: title_of(p, pages) if p in pages else p
         items = "\n".join(f"- [{name(p)}]({os.path.relpath(p, here)})"
                           for p in sorted(linked, key=lambda p: (name(p).lower(), p)))
@@ -94,7 +95,7 @@ def render(cfg):
         full = os.path.join(ctx.ROOT, bundle, path)
         text = open(full, encoding="utf-8").read()
         # First the structured form, in the frontmatter. Then the body, from the frontmatter.
-        text = ctx.set_front(text, ctx.derived_key(cfg, "linked-from"), [f"  - {p}" for p in sorted(back[path])])
+        text = ctx.set_front(text, ctx.derived_key(cfg, "linked-from"), [f"  - /{p}" for p in sorted(back[path])])
         new = BACK.sub("\n", text).rstrip() + "\n" + body_blocks(ctx.front_of(text), path, pages, cfg)
         out[os.path.join(bundle, path)] = new
 

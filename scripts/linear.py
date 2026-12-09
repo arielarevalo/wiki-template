@@ -130,7 +130,7 @@ def blocks(cfg):
         item = next(o for o in objects if o["id"] == identifier)
         out = {"name": item["name"], "url": item["url"]}
         if identifier in page_of:
-            out["page"] = page_of[identifier]
+            out["page"] = "/" + page_of[identifier]  # from the bundle root, in the form of OKF
         return out
 
     def lines(data):

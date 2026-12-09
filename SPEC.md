@@ -152,7 +152,7 @@ A script writes some text of a page. Each such value has a structured form in th
 
 | Value | Frontmatter key, the structured form | Body block, made from the key | Writer of the key |
 |---|---|---|---|
-| The reverse links of the page | `x-wiki-linked-from`: a list of paths below the bundle root | "Linked from", between the markers `<!-- backlinks -->` | [`scripts/build.py`](scripts/build.py) |
+| The reverse links of the page | `x-wiki-linked-from`: a list of paths from the bundle root, each with `/` at the start, which is the form of OKF for such a path | "Linked from", between the markers `<!-- backlinks -->` | [`scripts/build.py`](scripts/build.py) |
 | The structure of the work in Linear | `x-wiki-linear`: `initiatives`, `projects`, `milestones` | "In Linear", between the markers `<!-- linear -->` | [`scripts/linear.py`](scripts/linear.py) `sync` |
 
 A key with no value is not on the page, and neither is its block. The build also writes each `index.md`, and the table of bindings in `AGENTS.md`.
