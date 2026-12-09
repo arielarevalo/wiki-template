@@ -89,6 +89,38 @@ def concepts(cfg=None):
     return out
 
 
+def derived_key(cfg, name):
+    """The frontmatter key of a derived value: `linked-from` or `linear`."""
+    return f"x-{cfg['producer']}-{name}"
+
+
+def set_front(text, key, lines):
+    """Return the text with the frontmatter key set to the YAML lines below it, at the end. None removes the key.
+
+    A script owns such a key, so the value has only indented lines."""
+    match = FRONT.match(text)
+    if not match:
+        return text
+    kept, skip = [], False
+    for line in match.group(1).split("\n"):
+        if line.startswith(key + ":"):
+            skip = True
+            continue
+        if skip and line.startswith((" ", "\t")):
+            continue
+        skip = False
+        kept.append(line)
+    if lines:
+        kept += [key + ":"] + list(lines)
+    return "---\n" + "\n".join(kept) + "\n---\n" + text[match.end():]
+
+
+def front_of(text):
+    match = FRONT.match(text)
+    data = yaml.safe_load(match.group(1)) if match else None
+    return data if isinstance(data, dict) else {}
+
+
 def prose(body):
     """The body with no generated block and no code. Only this text holds links that a writer made."""
     return INLINE.sub("", FENCE.sub("", GENERATED.sub("\n", body)))

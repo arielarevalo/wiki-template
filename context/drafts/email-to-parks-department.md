@@ -5,6 +5,8 @@ description: "A message that asks the department to agree to native plants in th
 tags: [example, draft]
 status: draft
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - decisions/which-beds-to-replant.md
 ---
 
 # Email to the parks department

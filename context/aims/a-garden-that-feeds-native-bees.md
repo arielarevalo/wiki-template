@@ -10,6 +10,9 @@ sources:
     title: "Why I started"
     author: "human:robin"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - initiatives/replant-the-south-beds.md
+  - programmes/pollinator-preference.md
 ---
 
 # A garden that feeds native bees

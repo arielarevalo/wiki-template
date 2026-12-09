@@ -10,6 +10,13 @@ sources:
     resource: ../../sources/parks-planting-guide/parks-planting-guide.md
     title: "Planting guide for public gardens"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - decisions/which-beds-to-replant.md
+  - deliverables/spring-survey-report/spring-survey-report.md
+  - kits/transect-counting/transect-counting.md
+  - procedures/weekly-count.md
+  - projects/spring-transect-survey.md
+  - questions/do-native-bees-prefer-native-plants.md
 ---
 
 # First counts

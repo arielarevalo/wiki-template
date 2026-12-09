@@ -148,8 +148,17 @@ sources/<slug>/
 
 ### 3.2 Derived text
 
-[`scripts/build.py`](scripts/build.py) writes the "Linked from" block of each page, each `index.md`, and the table of bindings in `AGENTS.md`. [`scripts/linear.py`](scripts/linear.py) writes the "In Linear" block.
+A script writes some text of a page. Each such value has a structured form in the frontmatter, and a form to read in the body. The build makes the body form from the frontmatter form, and from nothing else.
 
+| Value | Frontmatter key, the structured form | Body block, made from the key | Writer of the key |
+|---|---|---|---|
+| The reverse links of the page | `x-wiki-linked-from`: a list of paths below the bundle root | "Linked from", between the markers `<!-- backlinks -->` | [`scripts/build.py`](scripts/build.py) |
+| The structure of the work in Linear | `x-wiki-linear`: `initiatives`, `projects`, `milestones` | "In Linear", between the markers `<!-- linear -->` | [`scripts/linear.py`](scripts/linear.py) `sync` |
+
+A key with no value is not on the page, and neither is its block. The build also writes each `index.md`, and the table of bindings in `AGENTS.md`.
+
+- To read the relations of a page with a program, read the keys. Do not parse the body block.
+- No person and no agent writes one of these keys. **[judged]**
 - No person and no agent writes between the markers of a derived block. **[judged]**
 - Each derived block is current before a push. Run the build after a page is added, renamed or moved. **[checked]**
 - The root index lists the kinds. The index of a kind lists its pages. The index of a directory of a page lists its files. A reader opens them in that order, and reads only what it needs.

@@ -9,6 +9,9 @@ sources:
     resource: ../sources/okafor-2024-urban-bees.md
     title: "Bees in city gardens"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - methods/timed-transect-count.md
+  - sources/okafor-2024-urban-bees.md
 ---
 
 # Floral constancy

@@ -10,6 +10,10 @@ sources:
     title: "Why I started"
     author: "human:robin"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - aims/a-garden-that-feeds-native-bees.md
+  - projects/spring-transect-survey.md
+  - questions/do-native-bees-prefer-native-plants.md
 ---
 
 # Pollinator preference

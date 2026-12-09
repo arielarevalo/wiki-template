@@ -6,6 +6,13 @@ tags: [example, statement]
 status: stable
 generated: { by: "human:robin", at: "2026-03-02T18:10:00Z" }
 x-wiki-basis: "Typed by Robin in a session on 2026-03-02. Robin is the invented person of the example pages."
+x-wiki-linked-from:
+  - aims/a-garden-that-feeds-native-bees.md
+  - decisions/which-beds-to-replant.md
+  - methods/timed-transect-count.md
+  - positions/counts-beat-impressions.md
+  - programmes/pollinator-preference.md
+  - questions/do-native-bees-prefer-native-plants.md
 ---
 
 I want the south beds to feed the native bees of this neighborhood. That is the whole point of the garden for me.

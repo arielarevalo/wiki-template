@@ -13,6 +13,10 @@ sources:
     resource: ../notes/2026-04-first-count-observations/2026-04-first-count-observations.md
     title: "First counts"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - notes/2026-04-first-count-observations/2026-04-first-count-observations.md
+  - programmes/pollinator-preference.md
+  - projects/spring-transect-survey.md
 ---
 
 # Do native bees prefer native plants?

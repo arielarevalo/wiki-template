@@ -10,6 +10,14 @@ sources:
     title: "Why I started"
     author: "human:robin"
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - concepts/floral-constancy.md
+  - decisions/which-beds-to-replant.md
+  - notes/2026-04-first-count-observations/2026-04-first-count-observations.md
+  - procedures/weekly-count.md
+  - programmes/pollinator-preference.md
+  - projects/spring-transect-survey.md
+  - questions/do-native-bees-prefer-native-plants.md
 ---
 
 # Timed transect count

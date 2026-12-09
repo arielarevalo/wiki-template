@@ -6,6 +6,9 @@ tags: [example, deliverable, spring-transect-survey]
 status: draft
 resource: main.tex
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
+x-wiki-linked-from:
+  - procedures/weekly-count.md
+  - projects/spring-transect-survey.md
 ---
 
 # Spring survey report

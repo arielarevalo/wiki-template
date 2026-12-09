@@ -17,12 +17,13 @@ bind   For a page that is there with no object, and says so in
        `x-<producer>-unbound`. It makes the object in Linear from the title
        and the description of the page, and puts its URL in `resource`.
 link   Puts a project in an initiative, in Linear. Then run sync.
-sync   Reads the structure from Linear and writes it on each bound page,
-       between the markers `<!-- linear -->`: the initiatives of a project,
-       its milestones, the projects of an initiative. It writes no state,
-       because a state changes too frequently for a file.
+sync   Reads the structure from Linear and writes it in the frontmatter of
+       each bound page, in the key `x-<producer>-linear`: the initiatives of
+       a project, its milestones, the projects of an initiative. Then it runs
+       the build, which makes the block "In Linear" of the body from the key.
+       It writes no state, because a state changes too frequently for a file.
 check  Fails when the object of a page is not in Linear, when an initiative or
-       a project of the workspace has no page, and when a block of sync is
+       a project of the workspace has no page, and when a key of sync is
        not current. A page with the tag `example` is not compared with Linear.
 
 The commands need the environment variable LINEAR_API_KEY, a personal API key
@@ -37,11 +38,11 @@ import sys
 import urllib.error
 import urllib.request
 
+import build
 import ctx
 import new
 
 API = "https://api.linear.app/graphql"
-BLOCK = re.compile(r"\n*<!-- linear -->.*?<!-- /linear -->\n?", re.S)
 KIND_OF = {"initiative": "initiatives", "project": "projects"}
 
 
@@ -107,7 +108,7 @@ def match(front, objects):
 
 
 def blocks(cfg):
-    """The block of each bound page, and each problem. Returns (path -> block, errors)."""
+    """The lines of the key of each bound page, and each problem. Returns (path -> lines, errors)."""
     initiatives, projects = structure()
     pages = bound(cfg)
     errors, out, page_of = [], {}, {}
@@ -125,48 +126,52 @@ def blocks(cfg):
                 errors.append(f"The Linear {label} \"{item['name']}\" ({item['url']}) has no page. "
                               f"Make it with scripts/new.py and `--resource`, or remove the object")
 
-    def ref(identifier, objects, source):
+    def ref(identifier, objects):
         item = next(o for o in objects if o["id"] == identifier)
+        out = {"name": item["name"], "url": item["url"]}
         if identifier in page_of:
-            return f"[{item['name']}]({os.path.relpath(page_of[identifier], os.path.dirname(source))})"
-        return f"[{item['name']}]({item['url']})"
+            out["page"] = page_of[identifier]
+        return out
 
+    def lines(data):
+        """The YAML lines of the key. One object on each line, which is also JSON."""
+        rows = []
+        for word in ("initiatives", "projects", "milestones"):
+            if data.get(word):
+                rows.append(f"  {word}:")
+                rows += ["    - " + json.dumps(item, ensure_ascii=False) for item in data[word]]
+        return rows
+
+    by_name = lambda item: item["name"].lower()
     for item in initiatives:
         path = page_of.get(item["id"])
         if path:
-            members = [ref(p["id"], projects, path) for p in item["projects"]["nodes"]] or ["None"]
-            out[path] = "Projects: " + ", ".join(sorted(members))
+            out[path] = lines({"projects": sorted((ref(p["id"], projects) for p in item["projects"]["nodes"]), key=by_name)})
     for item in projects:
         path = page_of.get(item["id"])
         if path:
-            parents = [ref(i["id"], initiatives, path) for i in item["initiatives"]["nodes"]] or ["None"]
-            stones = [f"{m['name']}" + (f" ({m['targetDate']})" if m.get("targetDate") else "")
-                      for m in item["projectMilestones"]["nodes"]] or ["None"]
-            out[path] = "Initiatives: " + ", ".join(sorted(parents)) + "\n- Milestones: " + ", ".join(stones)
+            stones = [dict(name=m["name"], **({"date": m["targetDate"]} if m.get("targetDate") else {}))
+                      for m in item["projectMilestones"]["nodes"]]
+            out[path] = lines({"initiatives": sorted((ref(i["id"], initiatives) for i in item["initiatives"]["nodes"]),
+                                                     key=by_name), "milestones": stones})
     return out, errors
 
 
-def with_block(text, block):
-    text = BLOCK.sub("\n", text)
-    wrapped = f"<!-- linear -->\n## In Linear\n\n- {block}\n<!-- /linear -->\n"
-    marker = text.find("<!-- backlinks -->")
-    if marker == -1:
-        return text.rstrip() + "\n\n" + wrapped
-    return text[:marker].rstrip() + "\n\n" + wrapped + "\n" + text[marker:]
-
-
 def sync(cfg, write=True):
+    """Write the key of each bound page. Returns the pages whose key was not current, and each problem."""
     found, errors = blocks(cfg)
     stale = []
-    for path, block in found.items():
+    for path, rows in found.items():
         full = os.path.join(ctx.bundle_dir(cfg), path)
         old = open(full, encoding="utf-8").read()
-        text = with_block(old, block)
+        text = ctx.set_front(old, ctx.derived_key(cfg, "linear"), rows)
         if text != old:
             stale.append(path)
             if write:
                 with open(full, "w", encoding="utf-8") as handle:
                     handle.write(text)
+    if write and stale:
+        build.main([])  # the body block "In Linear" is made from the key
     return stale, errors
 
 
@@ -251,7 +256,7 @@ def main(argv):
             print("NOTICE no LINEAR_API_KEY: the pages were not compared with Linear")
             return 0
         stale, errors = sync(cfg, write=False)
-        errors += [f"{cfg['bundle']}/{path}: the block of Linear is not current. Run: python3 scripts/linear.py sync"
+        errors += [f"{cfg['bundle']}/{path}: the key of Linear is not current. Run: python3 scripts/linear.py sync"
                    for path in stale]
         for line in errors:
             print("ERROR", line)
