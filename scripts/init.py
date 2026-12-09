@@ -10,7 +10,7 @@
   --description   one sentence: the subject of the bundle, and when to use it
   --workspace     the URL key of the Linear workspace: linear.app/<URLKEY>
 
-The command writes these bindings in kinds.yaml and in the root index of the
+The command writes these bindings in wiki.yaml and in the root index of the
 bundle, and then runs the build. It replaces README.md, which describes the
 template, with a README of this wiki. It removes LICENSE, because the license
 of the template is not the license of your content. It changes nothing else.
@@ -19,7 +19,7 @@ The example pages stay. They have the tag `example`, and they show one page of
 each kind. Delete them when you do not need them. The example statement has a
 seal, so only a person ends it: `python3 scripts/seal.py retire <file>`.
 
-To add a kind, add it to `kinds` in kinds.yaml with `instance: true`, and
+To add a kind, add it to `kinds` in wiki.yaml with `instance: true`, and
 describe it in AGENTS.md.
 """
 import os
@@ -58,7 +58,7 @@ def set_key(text, key, value, indent=""):
     quoted = new.quote(value)
     changed, count = re.subn(rf"^{indent}{key}:.*$", lambda _: f"{indent}{key}: {quoted}", text, count=1, flags=re.M)
     if not count:
-        raise SystemExit(f"init.py: kinds.yaml has no key `{key}`")
+        raise SystemExit(f"init.py: wiki.yaml has no key `{key}`")
     return changed
 
 
@@ -73,7 +73,7 @@ def main(argv):
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", opts["owner-id"]):
         raise SystemExit("init.py: the owner id is lower case letters, digits and hyphens")
 
-    path = os.path.join(ctx.ROOT, "kinds.yaml")
+    path = os.path.join(ctx.ROOT, "wiki.yaml")
     text = open(path, encoding="utf-8").read()
     text = set_key(text, "title", opts["title"])
     text = set_key(text, "description", opts["description"])

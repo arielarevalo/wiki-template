@@ -2,7 +2,7 @@
 
 This document holds the rules of a wiki. A wiki records what one person knows, wants and decides, and the things that the person makes from it. A person has one wiki. Agents do most of the writing. The person is the owner.
 
-This document names no instance. It is the same in each repository that starts from the template. [`AGENTS.md`](AGENTS.md) and [`kinds.yaml`](kinds.yaml) hold what one instance binds: the owner, the subject, the Linear workspace, the kinds that the instance added.
+This document names no instance. It is the same in each repository that starts from the template. [`AGENTS.md`](AGENTS.md) and [`wiki.yaml`](wiki.yaml) hold what one instance binds: the owner, the subject, the Linear workspace, the kinds that the instance added.
 
 "Must" marks a requirement. "Should" marks a default. An instance can change a default in `AGENTS.md`, with the reason.
 
@@ -22,7 +22,7 @@ A rule should move up this table with time. When the owner corrects the same err
 
 ```
 SPEC.md  AGENTS.md  README.md    the rules, the bindings, the orientation
-kinds.yaml                       the bindings that a script reads, and the schema of the bundle
+wiki.yaml                       the bindings that a script reads, and the schema of the bundle
 seals.ledger                     the seals on the text of a person
 <bundle>/                        the OKF bundle: all content
 inbox/                           loose captures that have no page yet
@@ -118,7 +118,7 @@ A programme, an initiative and a project are groups that cross the kinds. OKF ha
 
 ### 2.7 A new kind
 
-An instance adds a kind in `kinds.yaml`, with `instance: true`, and describes it in `AGENTS.md`. This document does not name it. **[checked]** Add a kind only when no kind of this section fits.
+An instance adds a kind in `wiki.yaml`, with `instance: true`, and describes it in `AGENTS.md`. This document does not name it. **[checked]** Add a kind only when no kind of this section fits.
 
 ## 3. A page
 
@@ -246,7 +246,7 @@ An intake is a source that brings new material with time: the Linear workspace, 
 
 ## 9. The board
 
-More than one agent can work in the repository at a time, from more than one place. A commit does not always show which agent made it. `board/` is the trace, and the channel between the agents. [`board/README.md`](board/README.md) has the format.
+More than one agent can work in the repository at a time, from more than one place. A commit does not always show which agent made it. `board/` is the trace, and the channel between the agents. At the start of a session, the hook `.claude/hooks/board_notice.py` says in one line how many posts are new. It puts no post in the context. [`board/README.md`](board/README.md) has the format.
 
 - A post is one file. It is never changed. A correction is a new post. **[judged]**
 - A post states the agent, the surface and the session. **[checked]**
@@ -284,6 +284,6 @@ A project of the owner usually has its own repository. That repository is not a 
 This document and the bindings are two things, and they stay apart.
 
 - This document names no owner, no subject, no workspace and no kind that an instance added. It links to no page of a bundle. **[checked]**
-- A value that a script reads goes in `kinds.yaml`. Each other binding goes in `AGENTS.md`.
+- A value that a script reads goes in `wiki.yaml`. Each other binding goes in `AGENTS.md`.
 - An instance can change this document, because an instance owns its copy. A change here must be a rule that holds for each instance. A rule for one instance goes in `AGENTS.md`. **[judged]**
 - When an instance changes a "should", `AGENTS.md` states the change and the reason.

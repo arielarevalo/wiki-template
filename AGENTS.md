@@ -4,7 +4,7 @@ This file is the contract for each agent that opens a session here. It holds the
 
 ## Bindings
 
-The build writes this table from [`kinds.yaml`](kinds.yaml). To change a value, change it there.
+The build writes this table from [`wiki.yaml`](wiki.yaml). To change a value, change it there.
 
 <!-- bindings -->
 | Binding | Value |

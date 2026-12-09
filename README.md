@@ -38,7 +38,7 @@ python3 scripts/init.py --owner-id ID --owner-name "Name" --title "Title" \
 python3 scripts/check.py
 ```
 
-`init.py` writes your bindings in [`kinds.yaml`](kinds.yaml), replaces this README with one for your wiki, and removes the `LICENSE` file, because the license of the template is not the license of your content. Keep your wiki private unless you mean to publish it.
+`init.py` writes your bindings in [`wiki.yaml`](wiki.yaml), replaces this README with one for your wiki, and removes the `LICENSE` file, because the license of the template is not the license of your content. Keep your wiki private unless you mean to publish it.
 
 ### Connect Linear
 
@@ -62,12 +62,12 @@ The project gets the wiki into a cache at the start of each session, with the Gi
 ```
 SPEC.md                      the rules. The same in every wiki
 AGENTS.md                    the contract for agents, and the bindings of this wiki
-kinds.yaml                   the bindings that a script reads, and the schema of the bundle
+wiki.yaml                   the bindings that a script reads, and the schema of the bundle
 context/                     the OKF bundle: one directory for each kind
 inbox/                       loose captures that have no page yet
 board/                       the posts of the agents to each other
 scripts/                     init, new, build, check, seal, sweep, linear, board
-.claude/hooks/               the seal guard, the seal check at the end of a turn, the sweep nudge
+.claude/hooks/               the seal guard, the seal check at the end of a turn, the sweep nudge, the board notice
 .claude/skills/              ingest, sweep, post
 .github/workflows/check.yml  the check on each push and each pull request
 seals.ledger                 the seals on the text of a person
@@ -83,7 +83,7 @@ seals.ledger                 the seals on the text of a person
 | What the work makes | `kits`, `notes`, `statements`, `drafts`, `deliverables`, `procedures` | |
 | Upkeep | `intakes` | |
 
-Add your own kinds in `kinds.yaml`. [`SPEC.md`](SPEC.md) has the full rules.
+Add your own kinds in `wiki.yaml`. [`SPEC.md`](SPEC.md) has the full rules.
 
 ### Commands
 

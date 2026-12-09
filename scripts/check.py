@@ -10,7 +10,7 @@ The checks:
  1. okf      The validator of the official `okf` plugin on the bundle. An
              error or a warning fails the check.
  2. kinds    Each Markdown file of the bundle has a place in a kind of
-             kinds.yaml, and the frontmatter of that kind.
+             wiki.yaml, and the frontmatter of that kind.
  3. links    Each relative Markdown link of the repository resolves. A post
              of the board is not checked: a post is never changed.
  4. sources  Each footnote of a page names a source of its frontmatter, and
@@ -25,7 +25,7 @@ The checks:
              (scripts/linear.py check). With no LINEAR_API_KEY, only the form
              of the binding is checked.
 
-An instance adds its own checks with the key `checks` of kinds.yaml: a list
+An instance adds its own checks with the key `checks` of wiki.yaml: a list
 of [name, script of scripts/, argument, ...].
 
 The validator is not in this repository. The script uses the copy at the
@@ -98,7 +98,7 @@ def kinds(cfg):
     for name in os.listdir(ctx.bundle_dir(cfg)):
         full = os.path.join(ctx.bundle_dir(cfg), name)
         if os.path.isdir(full) and name not in cfg["kinds"] and not name.startswith("."):
-            errors.append(f"{bundle}/{name}/: not a kind of kinds.yaml")
+            errors.append(f"{bundle}/{name}/: not a kind of wiki.yaml")
         if os.path.isfile(full) and name not in ctx.RESERVED:
             errors.append(f"{bundle}/{name}: only index.md and log.md are in the root of the bundle. Give the file a kind")
     for path, (front, _body, role, kind, slug) in sorted(pages.items()):
@@ -216,7 +216,7 @@ def divide(cfg):
     bound = {"the owner actor": cfg["owner"], "the title": cfg["title"]}
     for label, value in bound.items():
         if value and value in text:
-            errors.append(f"SPEC.md: names {label} of this instance, `{value}`. A binding goes in AGENTS.md or kinds.yaml")
+            errors.append(f"SPEC.md: names {label} of this instance, `{value}`. A binding goes in AGENTS.md or wiki.yaml")
     if re.search(rf"\b{re.escape(cfg['owner_name'])}\b", text):
         errors.append(f"SPEC.md: names the owner, `{cfg['owner_name']}`. SPEC.md names no instance")
     for kind, spec in cfg["kinds"].items():
@@ -253,7 +253,7 @@ CHECKS = (
 def main():
     cfg = ctx.config()
     failed = []
-    # An instance adds its own checks in kinds.yaml: `checks: [[name, script, argument, ...], ...]`.
+    # An instance adds its own checks in wiki.yaml: `checks: [[name, script, argument, ...], ...]`.
     extra = tuple((item[0], script(*item[1:])) for item in cfg.get("checks") or [])
     for name, check in CHECKS + extra:
         try:

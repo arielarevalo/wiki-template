@@ -24,7 +24,7 @@ FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
 def setting(name):
-    text = open(os.path.join(ROOT, "kinds.yaml"), encoding="utf-8").read()
+    text = open(os.path.join(ROOT, "wiki.yaml"), encoding="utf-8").read()
     return re.search(rf"^{name}:\s*\"?([^\"#\n]+?)\"?\s*(#.*)?$", text, re.M).group(1).strip()
 
 

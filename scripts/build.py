@@ -12,7 +12,7 @@ What it writes:
 2. `index.md` in the bundle root (only between the markers `<!-- catalog -->`),
    in each kind, and in the directory of each page that has one.
 3. The table of bindings in AGENTS.md, between the markers `<!-- bindings -->`,
-   from kinds.yaml.
+   from wiki.yaml.
 
 No person and no agent writes between these markers.
 """

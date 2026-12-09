@@ -4,7 +4,7 @@
   python3 scripts/new.py KIND SLUG --title "..." --description "..." --by ACTOR [--dir] [--resource URL]
   python3 scripts/new.py promote KIND/SLUG
 
-KIND is a kind of kinds.yaml. SLUG is lower case words with hyphens. ACTOR is
+KIND is a kind of wiki.yaml. SLUG is lower case words with hyphens. ACTOR is
 the actor that writes the page, for example `claude-code/<model>`. The
 environment variable WIKI_ACTOR can hold it.
 
@@ -56,7 +56,7 @@ def create(kind, slug, title, description, by, directory=False, resource=None, c
     """Write a new page and return its path below ROOT."""
     cfg = cfg or ctx.config()
     if kind not in cfg["kinds"]:
-        raise SystemExit(f"new.py: `{kind}` is not a kind of kinds.yaml. The kinds: {', '.join(cfg['kinds'])}")
+        raise SystemExit(f"new.py: `{kind}` is not a kind of wiki.yaml. The kinds: {', '.join(cfg['kinds'])}")
     if not ctx.SLUG.match(slug):
         raise SystemExit(f"new.py: `{slug}` is not lower case words with hyphens")
     spec = cfg["kinds"][kind]

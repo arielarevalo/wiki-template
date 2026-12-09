@@ -22,7 +22,7 @@ SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
 def config():
-    with open(os.path.join(ROOT, "kinds.yaml"), encoding="utf-8") as handle:
+    with open(os.path.join(ROOT, "wiki.yaml"), encoding="utf-8") as handle:
         return yaml.safe_load(handle)
 
 

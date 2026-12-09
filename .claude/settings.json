@@ -33,6 +33,12 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sweep_nudge.py",
             "timeout": 15,
             "statusMessage": "Checking the watermarks"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/board_notice.py",
+            "timeout": 15,
+            "statusMessage": "Checking the board"
           }
         ]
       }
