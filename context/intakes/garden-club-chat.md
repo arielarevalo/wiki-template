@@ -4,8 +4,8 @@ title: "Garden club chat"
 description: "The group chat of the garden club, as an export that the owner puts in the inbox."
 tags: [example, intake]
 status: stable
-x-ctx-watermark: "2026-04-10T09:00:00Z"
-x-ctx-every: 1d
+x-wiki-watermark: "2026-04-10T09:00:00Z"
+x-wiki-every: 1d
 generated: { by: claude-code/claude-fable-5-2, at: "2026-04-12T15:00:00Z" }
 ---
 

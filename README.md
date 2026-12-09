@@ -1,6 +1,6 @@
-# Context template
+# Wiki template
 
-A template for a context repository: one place where a person and their agents record what the person knows, wants and decides, and what they make from it.
+A template for a personal wiki: the one place where a person and their agents record what the person knows, wants and decides, and what they make from it. A person has one wiki. Each project repository reads it, and holds no copy of it.
 
 - The content is one [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format) bundle, [`context/`](context/index.md), organized by kind.
 - The work is tracked in Linear, not here. A page is the thick side of a Linear initiative or project.
@@ -25,6 +25,16 @@ The rules are in [`SPEC.md`](SPEC.md). The contract for agents and the bindings 
 
 The bundle starts with example pages, one or more for each kind, about an invented person who studies the bees of a city garden. Each has the tag `example`. Read them to see the form of each kind, and delete them when you do not need them. The example statement has a seal, so a person ends it: `python3 scripts/seal.py retire context/statements/2026-03-why-i-started.md`.
 
+## Link a project repository
+
+A project has its own repository, one page of `projects/` here, and its work in Linear. Give the repository its link to this wiki:
+
+```bash
+python3 scripts/scaffold.py ~/path/to/project --page projects/SLUG.md
+```
+
+The project then gets the wiki into a cache at the start of each session, with the GitHub login of the machine, and reads it with file tools. `python3 .claude/wiki/capture.py SLUG < file` in the project sends a capture to the inbox of this wiki, as a pull request. Nothing is configured with a local path, so a clone of the project works on any machine.
+
 ## Layout
 
 ```
@@ -32,7 +42,8 @@ SPEC.md  AGENTS.md  kinds.yaml   the rules, the bindings, the schema
 context/                         the bundle: one directory for each kind
 inbox/                           loose captures that have no page yet
 board/                           the posts of the agents to each other
-scripts/                         mint, build, check, seal, sweep, Linear, board
+scripts/                         mint, build, check, seal, sweep, Linear, board, scaffold
+scaffold/                        what a project repository gets, to read this wiki
 .claude/                         hooks and skills
 .github/workflows/check.yml      the check on each push and each pull request
 seals.ledger                     the seals on the text of a person

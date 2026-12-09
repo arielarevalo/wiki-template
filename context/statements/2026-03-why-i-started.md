@@ -5,7 +5,7 @@ description: "Robin states what the garden work is for, what Robin holds true, a
 tags: [example, statement]
 status: stable
 generated: { by: "human:robin", at: "2026-03-02T18:10:00Z" }
-x-ctx-basis: "Typed by Robin in a session on 2026-03-02. Robin is the invented person of the example pages."
+x-wiki-basis: "Typed by Robin in a session on 2026-03-02. Robin is the invented person of the example pages."
 ---
 
 I want the south beds to feed the native bees of this neighborhood. That is the whole point of the garden for me.

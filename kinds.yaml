@@ -7,7 +7,7 @@ description: "An example bundle: one person studies which plants the bees of a c
 owner: "human:robin"
 owner_name: "Robin"
 bundle: context
-producer: ctx                 # an extension key is x-ctx-<name>
+producer: wiki                # an extension key is x-wiki-<name>
 linear:
   workspace: example          # the URL key of the Linear workspace
 

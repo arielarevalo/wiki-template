@@ -6,7 +6,7 @@
 
 KIND is a kind of kinds.yaml. SLUG is lower case words with hyphens. ACTOR is
 the actor that writes the page, for example `claude-code/<model>`. The
-environment variable CTX_ACTOR can hold it.
+environment variable WIKI_ACTOR can hold it.
 
 A page is one file, `<kind>/<slug>.md`. With --dir it is a directory,
 `<kind>/<slug>/<slug>.md`, and its files go next to it. Use --dir for a page
@@ -131,7 +131,7 @@ def promote(name, cfg):
     stub = ["---", f"type: {spec['type']}", f"title: {quote((front or {}).get('title') or slug)}",
             f"description: {quote('Moved to ' + slug + '/' + slug + '.md.')}", "status: deprecated",
             f"superseded_by: {slug}/{slug}.md",
-            f"generated: {{ by: {os.environ.get('CTX_ACTOR') or 'process:new.py'}, at: \"{now()}\" }}", "---", "",
+            f"generated: {{ by: {os.environ.get('WIKI_ACTOR') or 'process:new.py'}, at: \"{now()}\" }}", "---", "",
             f"This page moved to [{slug}/{slug}.md]({slug}/{slug}.md).", ""]
     with open(old, "w", encoding="utf-8") as handle:
         handle.write("\n".join(stub))
@@ -148,9 +148,9 @@ def main(argv):
         print(__doc__)
         return 2
     kind, slug = rest
-    by = opts.get("by") or os.environ.get("CTX_ACTOR")
+    by = opts.get("by") or os.environ.get("WIKI_ACTOR")
     if not by:
-        raise SystemExit("new.py: state the actor with --by, or set CTX_ACTOR. Each page states who wrote it")
+        raise SystemExit("new.py: state the actor with --by, or set WIKI_ACTOR. Each page states who wrote it")
     if (cfg["kinds"].get(kind) or {}).get("linear") and "resource" not in opts:
         raise SystemExit(f"new.py: a page of `{kind}/` is bound to Linear. Run: python3 scripts/linear.py mint "
                          f"{cfg['kinds'][kind]['linear']} {slug} --title ... --description ... --by ...")

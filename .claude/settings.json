@@ -37,5 +37,16 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "open-knowledge-format": {
+      "source": {
+        "source": "github",
+        "repo": "open-knowledge-format/open-knowledge-format"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "okf@open-knowledge-format": true
   }
 }

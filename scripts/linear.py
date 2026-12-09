@@ -167,7 +167,7 @@ def mint(kind_word, slug, opts, cfg):
     kind = KIND_OF[kind_word]
     if os.path.exists(os.path.join(ctx.bundle_dir(cfg), kind, slug + ".md")):
         raise SystemExit(f"linear.py: `{kind}/{slug}` is there")
-    by = opts.get("by") or os.environ.get("CTX_ACTOR")
+    by = opts.get("by") or os.environ.get("WIKI_ACTOR")
     if not by or "title" not in opts or "description" not in opts:
         raise SystemExit("linear.py: mint needs --title, --description and --by")
     payload = {"name": opts["title"], "description": opts["description"][:255]}
@@ -184,7 +184,7 @@ def mint(kind_word, slug, opts, cfg):
                    "{ project { id url } } }", {"input": payload})["projectCreate"]["project"]
     path = new.create(kind, slug, opts["title"], opts["description"], by, resource=item["url"], cfg=cfg)
     gql("mutation($input: EntityExternalLinkCreateInput!) { entityExternalLinkCreate(input: $input) { success } }",
-        {"input": {"label": "Page in the context repository", "url": page_url(path), kind_word + "Id": item["id"]}})
+        {"input": {"label": "Page in the wiki", "url": page_url(path), kind_word + "Id": item["id"]}})
     print(f"{path} <-> {item['url']}")
 
 

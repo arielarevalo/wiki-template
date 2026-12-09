@@ -1,6 +1,6 @@
-# Context repository specification
+# Wiki specification
 
-This document holds the rules of a context repository. A context repository records what one person knows, wants and decides, and the things that the person makes from it. Agents do most of the writing. The person is the owner.
+This document holds the rules of a wiki. A wiki records what one person knows, wants and decides, and the things that the person makes from it. A person has one wiki. Agents do most of the writing. The person is the owner.
 
 This document names no instance. It is the same in each repository that starts from the template. [`AGENTS.md`](AGENTS.md) and [`kinds.yaml`](kinds.yaml) hold what one instance binds: the owner, the subject, the Linear workspace, the kinds that the instance added.
 
@@ -28,6 +28,7 @@ seals.ledger                     the seals on the text of a person
 inbox/                           loose captures that have no page yet
 board/                           the posts of the agents to each other
 scripts/                         upkeep
+scaffold/                        what a project repository gets, to read this wiki
 .claude/                         hooks and skills
 .github/workflows/               the check on each push
 ```
@@ -125,7 +126,7 @@ An instance adds a kind in `kinds.yaml`, with `instance: true`, and describes it
 - One thing has one page. The path of the page is its identity. **[judged]**
 - A name is lower case ASCII words with hyphens. **[checked]**
 - The frontmatter follows OKF. `type`, `title`, `description` and `generated` are mandatory here. **[checked]** `tags`, `status`, `resource`, `sources`, `verified`, `stale_after` and `superseded_by` have the meaning that OKF gives them.
-- A key that OKF does not define starts with `x-ctx-`. **[judged]**
+- A key that OKF does not define starts with `x-wiki-`. **[judged]**
 - A timestamp is a UTC date-time in quotation marks, for example `"2026-01-31T09:30:00Z"`.
 - A page with a date that goes stale carries `stale_after`.
 - A link between pages is a relative Markdown link. It points to a file or to a heading, never to a line. **[checked]**
@@ -237,7 +238,7 @@ Linear tracks the work. One bundle goes with one Linear workspace. This specific
 
 An intake is a source that brings new material with time: the Linear workspace, a chat, a mailbox, a feed. Each intake has one page of `intakes/`. The page says what the source is, how to read it, and how to sort what comes out of it.
 
-- The frontmatter of the page holds the watermark, `x-ctx-watermark`, which is the time up to which the source was read, and the interval, `x-ctx-every`, for example `1d`. **[checked]**
+- The frontmatter of the page holds the watermark, `x-wiki-watermark`, which is the time up to which the source was read, and the interval, `x-wiki-every`, for example `1d`. **[checked]**
 - A **sweep** reads the source from the watermark to now, gives each fact its page, and then moves the watermark with `python3 scripts/sweep.py mark <slug> "<result>"`. The command adds one line to `log.md`, also when the sweep found nothing. **[judged]**
 - Nothing runs when no session is open. At the start of a session, a hook names each intake with a watermark that is older than its interval. This is a nudge. It blocks nothing.
 - `inbox/` holds what arrives by hand and has no page yet: a list of links, a file, a note. An **ingest** gives its content pages and then deletes the item. The inbox is not an intake, and it has no watermark.
@@ -266,7 +267,18 @@ More than one agent can work in the repository at a time, from more than one pla
 
 `log.md` of the bundle follows OKF: one heading for each date, the newest first, and one line for each change.
 
-## 11. The divide
+## 11. A project repository
+
+A project of the owner usually has its own repository. That repository is not a wiki, and it does not start from this one. It holds only what nothing outside the project would cite: code, run logs, working files.
+
+- A fact that something outside the project can cite goes in the wiki. A project repository holds no copy of a page of the wiki. **[judged]**
+- The project has one page of `projects/` in the wiki, and its work is in Linear.
+- [`scripts/scaffold.py`](scripts/scaffold.py) gives a project repository its link to the wiki: a hook, a capture command, and a short block in its `AGENTS.md`.
+- **Read.** At the start of each session of the project, the hook gets the wiki into a cache with the GitHub login of the machine, and states its path. The agent reads it with its file tools: the root index, then the index of a kind, then the page. The cache is not state: each machine makes it again, and no one writes in it.
+- **Write.** A session of a project does not change a page of the wiki. It sends a capture, which is a pull request that adds one file to `inbox/`. A session of the wiki ingests it. **[judged]**
+- The `okf-consume` skill of the official `okf` plugin reports the trust and the freshness of a page. The settings of the wiki and of each scaffolded project enable the plugin.
+
+## 12. The divide
 
 This document and the bindings are two things, and they stay apart.
 
