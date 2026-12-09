@@ -28,7 +28,6 @@ seals.ledger                     the seals on the text of a person
 inbox/                           loose captures that have no page yet
 board/                           the posts of the agents to each other
 scripts/                         upkeep
-scaffold/                        what a project repository gets, to read this wiki
 .claude/                         hooks and skills
 .github/workflows/               the check on each push
 ```
@@ -269,14 +268,14 @@ More than one agent can work in the repository at a time, from more than one pla
 
 ## 11. A project repository
 
-A project of the owner usually has its own repository. That repository is not a wiki, and it does not start from this one. It holds only what nothing outside the project would cite: code, run logs, working files.
+A project of the owner usually has its own repository. That repository is not a wiki, and it does not start from this one. GitHub owns its life. It holds only what nothing outside the project would cite: code, run logs, working files.
 
 - A fact that something outside the project can cite goes in the wiki. A project repository holds no copy of a page of the wiki. **[judged]**
 - The project has one page of `projects/` in the wiki, and its work is in Linear.
-- [`scripts/scaffold.py`](scripts/scaffold.py) gives a project repository its link to the wiki: a hook, a capture command, and a short block in its `AGENTS.md`.
-- **Read.** At the start of each session of the project, the hook gets the wiki into a cache with the GitHub login of the machine, and states its path. The agent reads it with its file tools: the root index, then the index of a kind, then the page. The cache is not state: each machine makes it again, and no one writes in it.
+- A project repository is connected to a wiki by one config file of its own, which names the repository of the wiki, the directory of the bundle, and the page of the project. To read a different wiki, change that file. The wiki holds no list of the repositories that read it.
+- **Read.** At the start of each session of the project, a hook gets the wiki into a cache with the GitHub login of the machine, and states its path. The agent reads it with its file tools: the root index, then the index of a kind, then the page. The cache is not state: each machine makes it again, and no one writes in it.
 - **Write.** A session of a project does not change a page of the wiki. It sends a capture, which is a pull request that adds one file to `inbox/`. A session of the wiki ingests it. **[judged]**
-- The `okf-consume` skill of the official `okf` plugin reports the trust and the freshness of a page. The settings of the wiki and of each scaffolded project enable the plugin.
+- The `okf-consume` skill of the official `okf` plugin reports the trust and the freshness of a page. The settings of the wiki enable the plugin.
 
 ## 12. The divide
 

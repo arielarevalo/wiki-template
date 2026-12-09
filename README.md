@@ -25,15 +25,15 @@ The rules are in [`SPEC.md`](SPEC.md). The contract for agents and the bindings 
 
 The bundle starts with example pages, one or more for each kind, about an invented person who studies the bees of a city garden. Each has the tag `example`. Read them to see the form of each kind, and delete them when you do not need them. The example statement has a seal, so a person ends it: `python3 scripts/seal.py retire context/statements/2026-03-why-i-started.md`.
 
-## Link a project repository
+## Project repositories
 
-A project has its own repository, one page of `projects/` here, and its work in Linear. Give the repository its link to this wiki:
+A project has its own repository, one page of `projects/` here, and its work in Linear. Make the repository from [wiki-project-template](https://github.com/arielarevalo/wiki-project-template), and connect it to this wiki there:
 
 ```bash
-python3 scripts/scaffold.py ~/path/to/project --page projects/SLUG.md
+python3 .claude/wiki/connect.py OWNER/THIS-WIKI --page projects/SLUG.md
 ```
 
-The project then gets the wiki into a cache at the start of each session, with the GitHub login of the machine, and reads it with file tools. `python3 .claude/wiki/capture.py SLUG < file` in the project sends a capture to the inbox of this wiki, as a pull request. Nothing is configured with a local path, so a clone of the project works on any machine.
+The project then gets the wiki into a cache at the start of each session, with the GitHub login of the machine, and reads it with file tools. It sends a capture to `inbox/` here as a pull request. This wiki keeps no list of its projects' repositories: the connection is one config file in the project.
 
 ## Layout
 
@@ -42,8 +42,7 @@ SPEC.md  AGENTS.md  kinds.yaml   the rules, the bindings, the schema
 context/                         the bundle: one directory for each kind
 inbox/                           loose captures that have no page yet
 board/                           the posts of the agents to each other
-scripts/                         mint, build, check, seal, sweep, Linear, board, scaffold
-scaffold/                        what a project repository gets, to read this wiki
+scripts/                         mint, build, check, seal, sweep, Linear, board
 .claude/                         hooks and skills
 .github/workflows/check.yml      the check on each push and each pull request
 seals.ledger                     the seals on the text of a person

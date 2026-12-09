@@ -39,7 +39,6 @@ The build writes this table from [`kinds.yaml`](kinds.yaml). To change a value, 
 | See which intake has a sweep that is due | `python3 scripts/sweep.py status` |
 | Move a watermark after a sweep | `python3 scripts/sweep.py mark SLUG "the result"` |
 | Seal a new file of the text of a person | `python3 scripts/seal.py add FILE` |
-| Give a project repository its link to this wiki | `python3 scripts/scaffold.py PROJECT_DIR --page projects/SLUG.md` |
 | Read and make posts of the board | `python3 scripts/board.py recent`, `python3 scripts/board.py new ...` |
 
 The skills `ingest`, `sweep` and `post` in [`.claude/skills/`](.claude/skills/) hold the steps of those three workflows.
