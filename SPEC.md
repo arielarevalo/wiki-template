@@ -112,7 +112,7 @@ These two kinds use the words of Linear and its structure. [Section 7](#7-the-wo
 A programme, an initiative and a project are groups that cross the kinds. OKF has no typed relation, and this specification adds none.
 
 - A page is in a group when its body links to the page of the group. It should also have the slug of the group in `tags`. **[judged]**
-- The build writes the reverse direction, the "Linked from" block, on the page of the group. That block is the list of the members. **[checked]**
+- The build writes the reverse direction, the key `x-wiki-linked-from`, on the page of the group. That key is the list of the members. **[checked]**
 - The text near a link says what the relation is. The page of a programme says it with its sections.
 - Each relation is many to many. A project can serve two programmes. An issue of Linear with no project can serve a programme.
 
@@ -148,19 +148,18 @@ sources/<slug>/
 
 ### 3.2 Derived text
 
-A script writes some text of a page. Each such value has a structured form in the frontmatter, and a form to read in the body. The build makes the body form from the frontmatter form, and from nothing else.
+A script writes some values. On a page of the bundle, such a value is a frontmatter key. The body of a page holds only text that a writer made.
 
-| Value | Frontmatter key, the structured form | Body block, made from the key | Writer of the key |
-|---|---|---|---|
-| The reverse links of the page | `x-wiki-linked-from`: a list of paths from the bundle root, each with `/` at the start, which is the form of OKF for such a path | "Linked from", between the markers `<!-- backlinks -->` | [`scripts/build.py`](scripts/build.py) |
-| The structure of the work in Linear | `x-wiki-linear`: `initiatives`, `projects`, `milestones` | "In Linear", between the markers `<!-- linear -->` | [`scripts/linear.py`](scripts/linear.py) `sync` |
+| Value | Frontmatter key | Writer of the key |
+|---|---|---|
+| The reverse links of the page | `x-wiki-linked-from`: a list of paths from the bundle root, each with `/` at the start, which is the form of OKF for such a path | [`scripts/build.py`](scripts/build.py) |
+| The structure of the work in Linear | `x-wiki-linear`: `initiatives`, `projects`, `milestones`. Each item has a `name`, and a `url` or a `date`. An item with a page has its path in `page` | [`scripts/linear.py`](scripts/linear.py) `sync` |
 
-A key with no value is not on the page, and neither is its block. The build also writes each `index.md`, and the table of bindings in `AGENTS.md`.
+A key with no value is not on the page. The build also writes each `index.md`, and the table of bindings in `AGENTS.md`, between markers.
 
-- To read the relations of a page with a program, read the keys. Do not parse the body block.
-- No person and no agent writes one of these keys. **[judged]**
-- No person and no agent writes between the markers of a derived block. **[judged]**
-- Each derived block is current before a push. Run the build after a page is added, renamed or moved. **[checked]**
+- The body has no list of reverse links. In OKF each link of a body is an edge of the graph, so such a list is each edge a second time, in the wrong direction. A generic reader of OKF does not read these keys. To find what links to a page, read `x-wiki-linked-from`.
+- No person and no agent writes one of these keys, or between the markers of a derived block. **[judged]**
+- Each derived value is current before a push. Run the build after a page is added, renamed or moved. **[checked]**
 - The root index lists the kinds. The index of a kind lists its pages. The index of a directory of a page lists its files. A reader opens them in that order, and reads only what it needs.
 
 ## 4. Facts
@@ -203,7 +202,7 @@ A reader must be able to tell which text a person wrote and which text an agent 
 The words of a person are scarce. A rule that an agent must follow is not sufficient to keep them, so a seal holds each such file.
 
 - A file has a seal when a `human:<id>` actor is in its `generated.by` or in a `verified` entry. **[checked]**
-- A seal is the SHA-256 of the body of the file and of its `generated` and `verified` lines. Derived blocks are not in the seal. The seals are in [`seals.ledger`](seals.ledger).
+- A seal is the SHA-256 of the body of the file and of its `generated` and `verified` lines. Only those lines of the frontmatter are in the seal, so a derived key does not change it. The seals are in [`seals.ledger`](seals.ledger).
 - An agent cannot change a sealed file, and cannot change the ledger. **[blocked]** by a hook for the edit tools, **[checked]** at the end of each turn and in the workflow for each other way.
 - The ledger only grows. A line is never changed or removed. **[checked]**
 - An agent that breaks a seal restores the file. It never makes a new seal for changed text. It puts its own text in a different file. **[checked]**
@@ -230,7 +229,7 @@ Linear tracks the work. One bundle goes with one Linear workspace. This specific
 |---|---|
 | Initiative | One page of `initiatives/`. `resource` is the URL of the initiative |
 | Project | One page of `projects/`. `resource` is the URL of the project |
-| Milestone | A line of the "In Linear" block of the project page |
+| Milestone | An item of `milestones` in the key `x-wiki-linear` of the project page |
 | Issue, sub-issue | No page |
 | Cycle, label, priority, state | Nothing. They are in Linear only |
 
@@ -239,7 +238,7 @@ Linear tracks the work. One bundle goes with one Linear workspace. This specific
 - A page of the two kinds that has no Linear object yet states the reason in `x-wiki-unbound`. The check counts such pages. `scripts/linear.py bind` makes the object and removes the key.
 - An issue closes only when its result is on the page that it names. No fact has its only home in Linear. **[judged]**
 - [`scripts/linear.py`](scripts/linear.py) makes the two halves together: `mint` makes the object and the page, each with the URL of the other. Never make one half by hand. **[checked]** with a key: an object with no page fails, and a page with no object fails.
-- The script reads the structure from Linear and writes it in the "In Linear" block. No one writes that block by hand, so it cannot disagree with Linear. It holds no state. **[checked]** with a key.
+- The script reads the structure from Linear and writes it in the key `x-wiki-linear`. No one writes that key by hand, so it cannot disagree with Linear. It holds no state. **[checked]** with a key.
 - "With a key" means that the environment has `LINEAR_API_KEY`. With no key, the check tests only that each page of the two kinds has a Linear URL in `resource`.
 - An agent works with issues through the Linear connector of the session. It gives each new issue a link to the page that it names.
 - Linear is also an intake ([section 8](#8-intakes-sweeps-and-the-inbox)). What a person writes in an issue or in a comment reaches the pages through a sweep.

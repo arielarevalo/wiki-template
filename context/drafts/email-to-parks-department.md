@@ -25,9 +25,3 @@ I would like to replace some of the introduced plants with natives from your pla
 
 Thank you,
 Robin
-
-<!-- backlinks -->
-## Linked from
-
-- [Which beds to replant](../decisions/which-beds-to-replant.md)
-<!-- /backlinks -->

@@ -20,9 +20,3 @@ This person is invented, for the example pages.
 Dana Okafor studies wild bees in cities.[^okafor-2024] She is the author of [Bees in city gardens](../sources/okafor-2024-urban-bees.md).
 
 [^okafor-2024]: (observed, read from the first page of the work, 2026-03-02) [Bees in city gardens](../sources/okafor-2024-urban-bees.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Bees in city gardens](../sources/okafor-2024-urban-bees.md)
-<!-- /backlinks -->

@@ -21,9 +21,3 @@ Plants in the south beds that the native bees prefer. It serves the aim [A garde
 ## What it waits for
 
 The decision [Which beds to replant](../decisions/which-beds-to-replant.md).
-
-<!-- backlinks -->
-## Linked from
-
-- [A garden that feeds native bees](../aims/a-garden-that-feeds-native-bees.md)
-<!-- /backlinks -->

@@ -35,7 +35,7 @@ The build writes this table from [`wiki.yaml`](wiki.yaml). To change a value, ch
 | Mint an initiative or a project, in Linear and here | `python3 scripts/linear.py mint initiative SLUG ...` |
 | Make the Linear object of a page that has none | `python3 scripts/linear.py bind project SLUG` |
 | Write the structure of Linear on the bound pages | `python3 scripts/linear.py sync` |
-| Write each derived block | `python3 scripts/build.py` |
+| Write each derived value: the reverse links, each index, the table of bindings | `python3 scripts/build.py` |
 | Run each check, before a push | `python3 scripts/check.py` |
 | See which intake has a sweep that is due | `python3 scripts/sweep.py status` |
 | Move a watermark after a sweep | `python3 scripts/sweep.py mark SLUG "the result"` |
@@ -69,7 +69,7 @@ Only these actors make a `(decided, who, date)` fact.
 - Do not change the meaning of a page of the inquiry (aims, programmes, questions, positions, methods, decisions) with no statement of the owner.
 - Do not track work in a page. Make an issue in Linear.
 - Do not send a draft. A person sends.
-- Do not write between the markers of a derived block.
+- Do not write a derived key (`linked-from`, `linear`), and do not write between the markers of a derived block.
 - Do not put a binding of this instance in [`SPEC.md`](SPEC.md).
 
 ## Overrides

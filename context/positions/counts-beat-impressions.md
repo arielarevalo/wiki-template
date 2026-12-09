@@ -27,9 +27,3 @@ Robin: "I remember the pretty ones" (2026-03-02).
 A claim about what the bees prefer needs a count behind it. A page of this bundle that states a preference cites a count.
 
 [^why-i-started]: (stated, human:robin, 2026-03-02) [Why I started](../statements/2026-03-why-i-started.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Pollinator preference](../programmes/pollinator-preference.md)
-<!-- /backlinks -->

@@ -25,10 +25,3 @@ Robin wants the south beds to feed the native bees of the neighborhood.[^why-i-s
 - The initiative [Replant the south beds](../initiatives/replant-the-south-beds.md) is the work that follows.
 
 [^why-i-started]: (stated, human:robin, 2026-03-02) [Why I started](../statements/2026-03-why-i-started.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Pollinator preference](../programmes/pollinator-preference.md)
-- [Replant the south beds](../initiatives/replant-the-south-beds.md)
-<!-- /backlinks -->

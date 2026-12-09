@@ -24,11 +24,3 @@ This work is invented, for the example pages. A real page of this kind gets its 
 
 - Wild bees in city gardens visit native plants more than introduced plants, in each of the gardens of the study.
 - A bee stays with one kind of flower during one trip. See [floral constancy](../concepts/floral-constancy.md).
-
-<!-- backlinks -->
-## Linked from
-
-- [Dana Okafor](../people/dana-okafor.md)
-- [Do native bees prefer native plants?](../questions/do-native-bees-prefer-native-plants.md)
-- [Floral constancy](../concepts/floral-constancy.md)
-<!-- /backlinks -->

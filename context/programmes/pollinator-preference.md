@@ -50,11 +50,3 @@ A list of plants for the south beds, each with counts behind it.[^why-i-started]
 - The open decision [Which beds to replant](../decisions/which-beds-to-replant.md).
 
 [^why-i-started]: (stated, human:robin, 2026-03-02) [Why I started](../statements/2026-03-why-i-started.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [A garden that feeds native bees](../aims/a-garden-that-feeds-native-bees.md)
-- [Do native bees prefer native plants?](../questions/do-native-bees-prefer-native-plants.md)
-- [Spring transect survey](../projects/spring-transect-survey.md)
-<!-- /backlinks -->

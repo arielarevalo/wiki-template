@@ -32,12 +32,3 @@ Each page below links to this page. The block "Linked from" at the end of this p
 ## What was learned
 
 Nothing is final. The note of the first counts has the state.
-
-<!-- backlinks -->
-## Linked from
-
-- [First counts](../notes/2026-04-first-count-observations/2026-04-first-count-observations.md)
-- [Pollinator preference](../programmes/pollinator-preference.md)
-- [Spring survey report](../deliverables/spring-survey-report/spring-survey-report.md)
-- [Transect counting](../kits/transect-counting/transect-counting.md)
-<!-- /backlinks -->

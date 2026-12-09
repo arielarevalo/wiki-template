@@ -19,10 +19,3 @@ Date: ____________  Start: ________  Weather: ____________
 | | | |
 | | | |
 | | | |
-
-<!-- backlinks -->
-## Linked from
-
-- [Transect counting](transect-counting.md)
-- [Weekly count](../../procedures/weekly-count.md)
-<!-- /backlinks -->

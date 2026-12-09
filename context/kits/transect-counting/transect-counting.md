@@ -22,10 +22,3 @@ A kit is a small working directory that is not worth a repository. Its files are
 ## Rules of a kit
 
 No fact has its home here. A filled sheet becomes a note: see [First counts](../../notes/2026-04-first-count-observations/2026-04-first-count-observations.md).
-
-<!-- backlinks -->
-## Linked from
-
-- [Spring transect survey](../../projects/spring-transect-survey.md)
-- [Timed transect count](../../methods/timed-transect-count.md)
-<!-- /backlinks -->

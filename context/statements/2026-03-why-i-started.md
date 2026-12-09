@@ -22,14 +22,3 @@ I do not trust my impressions of which flowers are busy. I remember the pretty o
 What I want to find out first is if native bees here prefer native plants. If they do, I replant the south beds with natives.
 
 I will walk the same line through the beds for ten minutes, once a week, in the late morning, and tally each visit of a native bee by plant.
-
-<!-- backlinks -->
-## Linked from
-
-- [A garden that feeds native bees](../aims/a-garden-that-feeds-native-bees.md)
-- [Counts beat impressions](../positions/counts-beat-impressions.md)
-- [Do native bees prefer native plants?](../questions/do-native-bees-prefer-native-plants.md)
-- [Pollinator preference](../programmes/pollinator-preference.md)
-- [Timed transect count](../methods/timed-transect-count.md)
-- [Which beds to replant](../decisions/which-beds-to-replant.md)
-<!-- /backlinks -->

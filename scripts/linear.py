@@ -19,8 +19,7 @@ bind   For a page that is there with no object, and says so in
 link   Puts a project in an initiative, in Linear. Then run sync.
 sync   Reads the structure from Linear and writes it in the frontmatter of
        each bound page, in the key `x-<producer>-linear`: the initiatives of
-       a project, its milestones, the projects of an initiative. Then it runs
-       the build, which makes the block "In Linear" of the body from the key.
+       a project, its milestones, the projects of an initiative.
        It writes no state, because a state changes too frequently for a file.
 check  Fails when the object of a page is not in Linear, when an initiative or
        a project of the workspace has no page, and when a key of sync is
@@ -38,7 +37,6 @@ import sys
 import urllib.error
 import urllib.request
 
-import build
 import ctx
 import new
 
@@ -170,8 +168,6 @@ def sync(cfg, write=True):
             if write:
                 with open(full, "w", encoding="utf-8") as handle:
                     handle.write(text)
-    if write and stale:
-        build.main([])  # the body block "In Linear" is made from the key
     return stale, errors
 
 

@@ -17,7 +17,7 @@ The checks:
              each source path resolves. A page that only the owner decides
              cites a statement, or states in `x-<producer>-unsourced` why it
              cites none.
- 5. build    Each derived block is current (scripts/build.py --check).
+ 5. build    Each derived value is current (scripts/build.py --check).
  6. seals    No agent changed the text of a person (scripts/seal.py check).
  7. board    The posts of the agents (scripts/board.py check).
  8. divide   SPEC.md names nothing that this instance binds.

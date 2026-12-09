@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""Write each derived block of the repository: the reverse links, the indexes, the bindings table.
+"""Write each derived value of the repository: the reverse links, the indexes, the bindings table.
 
   python3 scripts/build.py           write the blocks
   python3 scripts/build.py --check   change no file. Exit code 1 if a block is not current
 
 What it writes:
 
-1. The reverse links of each page, in two forms. A link is directed, and
+1. The reverse links of each page, in the frontmatter key
+   `x-<producer>-linked-from`: a list of paths from the bundle root, each with
+   the `/` at the start that OKF gives such a path. A link is directed, and
    this is the reverse direction. A path field (`resource`, `superseded_by`,
    the `resource` of a source) counts as a link.
-   a. The frontmatter key `x-<producer>-linked-from`: the paths, from the
-      bundle root, with the `/` at the start that OKF gives such a path. This is the structured form.
-   b. "Linked from", between the markers `<!-- backlinks -->`, at the end of
-      the page. The build makes it from the key, and from nothing else.
-   In the same way it makes "In Linear", between the markers
-   `<!-- linear -->`, from the key `x-<producer>-linear`. scripts/linear.py
-   writes that key.
+   The body of a page holds no derived text. An older version wrote the blocks
+   "Linked from" and "In Linear" there. The build removes them where it finds
+   them: to a reader of OKF each line of such a block was a second link, in
+   the wrong direction.
 2. `index.md` in the bundle root (only between the markers `<!-- catalog -->`),
    in each kind, and in the directory of each page that has one.
 3. The table of bindings in AGENTS.md, between the markers `<!-- bindings -->`,
    from wiki.yaml.
 
-No person and no agent writes between these markers.
+No person and no agent writes that key, or between these markers.
 """
 import os
 import re
@@ -50,33 +49,6 @@ def line(title, target, description):
     return f"* [{title}]({target})" + (f" - {description}" if description else "")
 
 
-def body_blocks(front, path, pages, cfg):
-    """The derived blocks of the body of a page, from its frontmatter only."""
-    here, out = os.path.dirname(path), ""
-
-    def ref(item):
-        page = str(item.get("page") or "").lstrip("/")
-        return f"[{item['name']}]({os.path.relpath(page, here)})" if page in pages else f"[{item['name']}]({item['url']})"
-
-    linear = front.get(ctx.derived_key(cfg, "linear"))
-    if isinstance(linear, dict):
-        rows = [f"- {word.capitalize()}: " + ", ".join(ref(item) for item in linear[word])
-                for word in ("initiatives", "projects") if linear.get(word)]
-        if linear.get("milestones"):
-            rows.append("- Milestones: " + ", ".join(
-                str(m["name"]) + (f" ({m['date']})" if m.get("date") else "") for m in linear["milestones"]))
-        if rows:
-            out += "\n<!-- linear -->\n## In Linear\n\n" + "\n".join(rows) + "\n<!-- /linear -->\n"
-    linked = front.get(ctx.derived_key(cfg, "linked-from"))
-    if isinstance(linked, list) and linked:
-        linked = [str(p).lstrip("/") for p in linked]  # a path from the bundle root, in the form of OKF
-        name = lambda p: title_of(p, pages) if p in pages else p
-        items = "\n".join(f"- [{name(p)}]({os.path.relpath(p, here)})"
-                          for p in sorted(linked, key=lambda p: (name(p).lower(), p)))
-        out += f"\n<!-- backlinks -->\n## Linked from\n\n{items}\n<!-- /backlinks -->\n"
-    return out
-
-
 def render(cfg):
     """Return each derived file: path below ROOT -> the text that it must have."""
     bundle = cfg["bundle"]
@@ -94,10 +66,8 @@ def render(cfg):
     for path in pages:
         full = os.path.join(ctx.ROOT, bundle, path)
         text = open(full, encoding="utf-8").read()
-        # First the structured form, in the frontmatter. Then the body, from the frontmatter.
         text = ctx.set_front(text, ctx.derived_key(cfg, "linked-from"), [f"  - /{p}" for p in sorted(back[path])])
-        new = BACK.sub("\n", text).rstrip() + "\n" + body_blocks(ctx.front_of(text), path, pages, cfg)
-        out[os.path.join(bundle, path)] = new
+        out[os.path.join(bundle, path)] = BACK.sub("\n", text).rstrip() + "\n"  # no block of an older version
 
     # 2. The indexes.
     by_kind = {kind: [] for kind in cfg["kinds"]}

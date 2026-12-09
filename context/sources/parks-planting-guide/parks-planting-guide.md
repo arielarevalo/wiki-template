@@ -22,10 +22,3 @@ This work is invented, for the example pages. The page holds a copy of the work,
 
 - It lists the plants that the department permits in a public bed.
 - It marks each plant as native or introduced.
-
-<!-- backlinks -->
-## Linked from
-
-- [City parks department](../../organizations/city-parks-department.md)
-- [First counts](../../notes/2026-04-first-count-observations/2026-04-first-count-observations.md)
-<!-- /backlinks -->

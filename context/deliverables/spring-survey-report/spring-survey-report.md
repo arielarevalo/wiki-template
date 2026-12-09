@@ -28,10 +28,3 @@ make -C context/deliverables/spring-survey-report
 ## State
 
 Not signed off. A person signs off each deliverable before it goes out.
-
-<!-- backlinks -->
-## Linked from
-
-- [Spring transect survey](../../projects/spring-transect-survey.md)
-- [Weekly count](../../procedures/weekly-count.md)
-<!-- /backlinks -->

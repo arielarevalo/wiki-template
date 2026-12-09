@@ -40,11 +40,3 @@ Robin replants the south beds with native plants if the counts say that native b
 None after 2026-03-02. When Robin decides, the statement goes in `statements/`, this page cites it with `(decided, human:robin, date)`, and its status becomes `stable`.
 
 [^why-i-started]: (stated, human:robin, 2026-03-02) [Why I started](../statements/2026-03-why-i-started.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Email to the parks department](../drafts/email-to-parks-department.md)
-- [Pollinator preference](../programmes/pollinator-preference.md)
-- [Replant the south beds](../initiatives/replant-the-south-beds.md)
-<!-- /backlinks -->

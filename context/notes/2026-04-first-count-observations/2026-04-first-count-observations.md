@@ -42,14 +42,3 @@ Native plants had 55 visits. Introduced plants had 28.
 - Inference: two counts do not answer [the question](../../questions/do-native-bees-prefer-native-plants.md). They only agree with it.
 
 [^planting-guide]: (observed, read from the copy of the guide, 2026-04-12) [Planting guide for public gardens](../../sources/parks-planting-guide/parks-planting-guide.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Do native bees prefer native plants?](../../questions/do-native-bees-prefer-native-plants.md)
-- [Spring survey report](../../deliverables/spring-survey-report/spring-survey-report.md)
-- [Spring transect survey](../../projects/spring-transect-survey.md)
-- [Transect counting](../../kits/transect-counting/transect-counting.md)
-- [Weekly count](../../procedures/weekly-count.md)
-- [Which beds to replant](../../decisions/which-beds-to-replant.md)
-<!-- /backlinks -->

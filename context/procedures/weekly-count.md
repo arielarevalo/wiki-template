@@ -19,9 +19,3 @@ A procedure is steps that an agent runs. This one follows the method [Timed tran
 4. Build the table of [the report](../deliverables/spring-survey-report/spring-survey-report.md): `python3 tables.py` in its directory.
 5. Add a line to the log, run the build and the check.
 6. Close the Linear issue of the count of that week, with a link to the note.
-
-<!-- backlinks -->
-## Linked from
-
-- [Timed transect count](../methods/timed-transect-count.md)
-<!-- /backlinks -->

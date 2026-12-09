@@ -35,11 +35,3 @@ Prior work says yes for other cities: see [Bees in city gardens](../sources/okaf
 
 [^why-i-started]: (stated, human:robin, 2026-03-02) [Why I started](../statements/2026-03-why-i-started.md)
 [^first-counts]: (observed, tally sheets of 2026-04-04 and 2026-04-11, 2026-04-12) [First counts](../notes/2026-04-first-count-observations/2026-04-first-count-observations.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [First counts](../notes/2026-04-first-count-observations/2026-04-first-count-observations.md)
-- [Pollinator preference](../programmes/pollinator-preference.md)
-- [Spring transect survey](../projects/spring-transect-survey.md)
-<!-- /backlinks -->

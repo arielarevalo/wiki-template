@@ -22,11 +22,3 @@ This organization is invented, for the example pages.
 The department publishes the [planting guide for public gardens](../sources/parks-planting-guide/parks-planting-guide.md).[^planting-guide] It owns the south beds of the garden.[^planting-guide]
 
 [^planting-guide]: (observed, read from the copy of the guide, 2026-03-02) [Planting guide for public gardens](../sources/parks-planting-guide/parks-planting-guide.md)
-
-<!-- backlinks -->
-## Linked from
-
-- [Email to the parks department](../drafts/email-to-parks-department.md)
-- [Planting guide for public gardens](../sources/parks-planting-guide/parks-planting-guide.md)
-- [Which beds to replant](../decisions/which-beds-to-replant.md)
-<!-- /backlinks -->
