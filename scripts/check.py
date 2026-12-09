@@ -11,7 +11,8 @@ The checks:
              error or a warning fails the check.
  2. kinds    Each Markdown file of the bundle has a place in a kind of
              kinds.yaml, and the frontmatter of that kind.
- 3. links    Each relative Markdown link of the repository resolves.
+ 3. links    Each relative Markdown link of the repository resolves. A post
+             of the board is not checked: a post is never changed.
  4. sources  Each footnote of a page names a source of its frontmatter, and
              each source path resolves. A page that only the owner decides
              cites a statement, or states in `x-<producer>-unsourced` why it
@@ -91,7 +92,7 @@ def timestamp(value):
 
 
 def kinds(cfg):
-    errors = []
+    errors, unbound = [], []
     bundle, pages = cfg["bundle"], ctx.concepts(cfg)
     prefix = f"x-{cfg['producer']}-"
     for name in os.listdir(ctx.bundle_dir(cfg)):
@@ -121,12 +122,15 @@ def kinds(cfg):
             if not front.get(key):
                 errors.append(f"{where}: no {key}")
         by = (front.get("generated") or {}).get("by") if isinstance(front.get("generated"), dict) else None
-        if not by:
-            errors.append(f"{where}: no generated.by. Each page states who wrote it")
+        if not by and not front.get(prefix + "writer-unknown"):
+            errors.append(f"{where}: no generated.by. Each page states who wrote it, "
+                          f"or states in `{prefix}writer-unknown` why no one knows")
         if spec.get("writer") == "person" and not ctx.is_human(front):
             errors.append(f"{where}: a page of `{kind}/` is the text of a person. generated.by must be `human:<id>`")
         if spec.get("linear") and front.get("status") != "deprecated":
-            if not str(front.get("resource") or "").startswith("https://linear.app/"):
+            if front.get(prefix + "unbound"):
+                unbound.append(where)
+            elif not str(front.get("resource") or "").startswith("https://linear.app/"):
                 errors.append(f"{where}: no binding. `resource` must be the URL of the Linear {spec['linear']}. "
                               f"Mint the page with scripts/linear.py")
         if kind == "intakes" and front.get("status") != "deprecated":
@@ -137,7 +141,8 @@ def kinds(cfg):
         if path.count("/") == 1 and os.path.isdir(os.path.join(ctx.bundle_dir(cfg), kind, slug)) \
                 and front.get("status") != "deprecated":
             errors.append(f"{where}: `{kind}/{slug}/` is there too. One of the two pages must be a deprecated page")
-    return errors, f"{len(pages)} pages"
+    note = f", {len(unbound)} pages of the work have no Linear object and say why" if unbound else ""
+    return errors, f"{len(pages)} pages{note}"
 
 
 def links(_cfg):
@@ -150,11 +155,14 @@ def links(_cfg):
             anchors[path] = {ctx.anchor(h) for h in re.findall(r"^#+ (.*)$", text, re.M)} | {"linked-from", "in-linear"}
         return anchors[path]
 
+    board = os.path.join(ROOT, "board")
     for directory, subdirs, names in os.walk(ROOT):
         subdirs[:] = [d for d in subdirs if d not in SKIP_DIRS]
         for name in sorted(names):
             if not name.endswith(".md"):
                 continue
+            if directory == board and name != "README.md":
+                continue  # a post is never changed, so its links are those of its day
             path = os.path.join(directory, name)
             text = ctx.INLINE.sub("", ctx.FENCE.sub("", open(path, encoding="utf-8", errors="replace").read()))
             for target, fragment in ctx.links(text):
