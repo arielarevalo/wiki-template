@@ -227,7 +227,7 @@ Linear tracks the work. One bundle goes with one Linear workspace. This specific
 
 - The structure is the structure of Linear. A project can be in more than one initiative. An issue is in one project or in none.
 - **Thin and thick.** An object of Linear is thin: a title, a state and links. Each initiative and each project has a page, which is its thick side. **[checked]** with a key. The thick side of an issue is the pages that it names.
-- A page of the two kinds that has no Linear object yet states the reason in `x-wiki-unbound`. The check counts such pages.
+- A page of the two kinds that has no Linear object yet states the reason in `x-wiki-unbound`. The check counts such pages. `scripts/linear.py bind` makes the object and removes the key.
 - An issue closes only when its result is on the page that it names. No fact has its only home in Linear. **[judged]**
 - [`scripts/linear.py`](scripts/linear.py) makes the two halves together: `mint` makes the object and the page, each with the URL of the other. Never make one half by hand. **[checked]** with a key: an object with no page fails, and a page with no object fails.
 - The script reads the structure from Linear and writes it in the "In Linear" block. No one writes that block by hand, so it cannot disagree with Linear. It holds no state. **[checked]** with a key.

@@ -2,6 +2,7 @@
 """Keep the pages of `initiatives/` and `projects/` and the objects of Linear in agreement.
 
   python3 scripts/linear.py mint initiative|project SLUG --title "..." --description "..." --by ACTOR
+  python3 scripts/linear.py bind initiative|project SLUG
   python3 scripts/linear.py link PROJECT_SLUG INITIATIVE_SLUG
   python3 scripts/linear.py sync
   python3 scripts/linear.py check
@@ -12,6 +13,9 @@ state. A Linear object is thin. Its thick side is a page of the bundle.
 mint   Makes the two halves together. It makes the object in Linear, then the
        page with the URL of the object in `resource`, then a link in Linear
        back to the page. Never make one half by hand.
+bind   For a page that is there with no object, and says so in
+       `x-<producer>-unbound`. It makes the object in Linear from the title
+       and the description of the page, and puts its URL in `resource`.
 link   Puts a project in an initiative, in Linear. Then run sync.
 sync   Reads the structure from Linear and writes it on each bound page,
        between the markers `<!-- linear -->`: the initiatives of a project,
@@ -61,7 +65,7 @@ def every(field, inner):
     """Each node of a root connection of Linear, through each page of results."""
     nodes, cursor = [], None
     while True:
-        data = gql(f"query($after: String) {{ {field}(first: 100, after: $after) "
+        data = gql(f"query($after: String) {{ {field}(first: 50, after: $after) "
                    f"{{ nodes {{ {inner} }} pageInfo {{ hasNextPage endCursor }} }} }}", {"after": cursor})[field]
         nodes += data["nodes"]
         if not data["pageInfo"]["hasNextPage"]:
@@ -70,9 +74,10 @@ def every(field, inner):
 
 
 def structure():
-    initiatives = every("initiatives", "id name url slugId projects { nodes { id } }")
-    projects = every("projects", "id name url slugId initiatives { nodes { id } } "
-                                 "projectMilestones { nodes { name targetDate } }")
+    # Linear refuses a query that is too complex, so each inner list has a limit.
+    initiatives = every("initiatives", "id name url slugId projects(first: 50) { nodes { id } }")
+    projects = every("projects", "id name url slugId initiatives(first: 25) { nodes { id } } "
+                                 "projectMilestones(first: 25) { nodes { name targetDate } }")
     return initiatives, projects
 
 
@@ -86,6 +91,8 @@ def bound(cfg):
     """Each page that is bound to Linear: path below the bundle root -> (kind, frontmatter)."""
     out = {}
     for path, (front, _body, role, kind, _slug) in ctx.concepts(cfg).items():
+        if front.get(f"x-{cfg['producer']}-unbound"):
+            continue  # the page says that it has no object yet
         if role == "page" and cfg["kinds"][kind].get("linear") and front.get("status") != "deprecated":
             out[path] = (kind, front)
     return out
@@ -163,6 +170,26 @@ def sync(cfg, write=True):
     return stale, errors
 
 
+def make(kind_word, title, description):
+    """Make the object in Linear. Returns its id and its URL."""
+    payload = {"name": title[:80], "description": description[:255]}
+    if kind_word == "initiative":
+        return gql("mutation($input: InitiativeCreateInput!) { initiativeCreate(input: $input) "
+                   "{ initiative { id url } } }", {"input": payload})["initiativeCreate"]["initiative"]
+    # Linear puts each project in a team. This repository does not use teams, so it takes the first one.
+    teams = gql("{ teams(first: 1) { nodes { id } } }")["teams"]["nodes"]
+    if not teams:
+        raise SystemExit("linear.py: the workspace has no team. Linear needs one for a project")
+    payload["teamIds"] = [teams[0]["id"]]
+    return gql("mutation($input: ProjectCreateInput!) { projectCreate(input: $input) "
+               "{ project { id url } } }", {"input": payload})["projectCreate"]["project"]
+
+
+def back_link(kind_word, item, path):
+    gql("mutation($input: EntityExternalLinkCreateInput!) { entityExternalLinkCreate(input: $input) { success } }",
+        {"input": {"label": "Page in the wiki", "url": page_url(path), kind_word + "Id": item["id"]}})
+
+
 def mint(kind_word, slug, opts, cfg):
     kind = KIND_OF[kind_word]
     if os.path.exists(os.path.join(ctx.bundle_dir(cfg), kind, slug + ".md")):
@@ -170,22 +197,32 @@ def mint(kind_word, slug, opts, cfg):
     by = opts.get("by") or os.environ.get("WIKI_ACTOR")
     if not by or "title" not in opts or "description" not in opts:
         raise SystemExit("linear.py: mint needs --title, --description and --by")
-    payload = {"name": opts["title"], "description": opts["description"][:255]}
-    if kind_word == "initiative":
-        item = gql("mutation($input: InitiativeCreateInput!) { initiativeCreate(input: $input) "
-                   "{ initiative { id url } } }", {"input": payload})["initiativeCreate"]["initiative"]
-    else:
-        # Linear puts each project in a team. This repository does not use teams, so it takes the first one.
-        teams = gql("{ teams(first: 1) { nodes { id } } }")["teams"]["nodes"]
-        if not teams:
-            raise SystemExit("linear.py: the workspace has no team. Linear needs one for a project")
-        payload["teamIds"] = [teams[0]["id"]]
-        item = gql("mutation($input: ProjectCreateInput!) { projectCreate(input: $input) "
-                   "{ project { id url } } }", {"input": payload})["projectCreate"]["project"]
+    item = make(kind_word, opts["title"], opts["description"])
     path = new.create(kind, slug, opts["title"], opts["description"], by, resource=item["url"], cfg=cfg)
-    gql("mutation($input: EntityExternalLinkCreateInput!) { entityExternalLinkCreate(input: $input) { success } }",
-        {"input": {"label": "Page in the wiki", "url": page_url(path), kind_word + "Id": item["id"]}})
+    back_link(kind_word, item, path)
     print(f"{path} <-> {item['url']}")
+
+
+def bind(kind_word, slug, cfg):
+    kind, key = KIND_OF[kind_word], f"x-{cfg['producer']}-unbound"
+    found = [(path, front) for path, (front, _b, role, k, s) in ctx.concepts(cfg).items()
+             if role == "page" and k == kind and s == slug]
+    if not found:
+        raise SystemExit(f"linear.py: no page `{kind}/{slug}`")
+    path, front = found[0]
+    if not front.get(key) or str(front.get("resource") or "").startswith("https://linear.app/"):
+        raise SystemExit(f"linear.py: `{kind}/{slug}` does not state `{key}`, or it has an object")
+    item = make(kind_word, str(front["title"]), str(front.get("description") or front["title"]))
+    full = os.path.join(ctx.bundle_dir(cfg), path)
+    text = open(full, encoding="utf-8").read()
+    head, rest = text.split("\n---\n", 1)
+    lines = [line for line in head.split("\n") if not line.startswith((key + ":", "resource:"))]
+    lines.append(f"resource: {item['url']}")
+    with open(full, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n---\n" + rest)
+    relative = os.path.join(cfg["bundle"], path)
+    back_link(kind_word, item, relative)
+    print(f"{relative} <-> {item['url']}")
 
 
 def link(project_slug, initiative_slug, cfg):
@@ -228,6 +265,9 @@ def main(argv):
         return 1 if errors else 0
     if command == "mint" and len(rest) == 3 and rest[1] in KIND_OF:
         mint(rest[1], rest[2], opts, cfg)
+        return 0
+    if command == "bind" and len(rest) == 3 and rest[1] in KIND_OF:
+        bind(rest[1], rest[2], cfg)
         return 0
     if command == "link" and len(rest) == 3:
         link(rest[1], rest[2], cfg)

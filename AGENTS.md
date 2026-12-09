@@ -33,6 +33,7 @@ The build writes this table from [`wiki.yaml`](wiki.yaml). To change a value, ch
 | Mint a page | `python3 scripts/new.py KIND SLUG --title "..." --description "..." --by ACTOR` |
 | Give a page a directory, when it gets its first file | `python3 scripts/new.py promote KIND/SLUG` |
 | Mint an initiative or a project, in Linear and here | `python3 scripts/linear.py mint initiative SLUG ...` |
+| Make the Linear object of a page that has none | `python3 scripts/linear.py bind project SLUG` |
 | Write the structure of Linear on the bound pages | `python3 scripts/linear.py sync` |
 | Write each derived block | `python3 scripts/build.py` |
 | Run each check, before a push | `python3 scripts/check.py` |
