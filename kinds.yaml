@@ -11,6 +11,10 @@ producer: wiki                # an extension key is x-wiki-<name>
 linear:
   workspace: example          # the URL key of the Linear workspace
 
+# An instance adds its own checks here. Each is [name, script of scripts/, argument, ...]:
+# checks:
+#   - [resume, resume.py, --check]
+
 # Keys of a kind:
 #   type       the value of `type` in the frontmatter of a page of this kind
 #   group      world | inquiry | work | made | upkeep. Only for the index

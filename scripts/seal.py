@@ -8,6 +8,7 @@ file is a ledger: a line is added, and a line is never changed or removed.
   python3 scripts/seal.py check            each seal holds (in scripts/check.py)
   python3 scripts/seal.py list             the sealed files
   python3 scripts/seal.py add FILE...      seal a file that has no seal
+  python3 scripts/seal.py move OLD NEW     move a sealed file. The text does not change
   python3 scripts/seal.py reseal FILE      a person only: seal the new text of a file
   python3 scripts/seal.py retire FILE      a person only: end the seal of a file
 
@@ -29,6 +30,11 @@ two lines of the frontmatter that hold the mark: `generated` and
 not cover the blocks that a script writes, between the markers
 `<!-- backlinks -->`, `<!-- catalog -->` and `<!-- linear -->`. Spaces at the end of a line do
 not count.
+
+`move` moves the file with git and adds a `move` line to the ledger. The seal
+of the new path is the seal of the old path, so the check proves that no word
+changed. An agent can thus run it. A link in the body of a sealed file cannot
+change, so a move can break such a link: test the links after a move.
 
 `reseal` and `retire` need a terminal and a typed answer. The shell of an
 agent has no terminal, so an agent cannot run them. An agent that finds a
@@ -86,6 +92,12 @@ def parse(text):
         kind, digest, path = parts[1], parts[2], parts[3]
         if kind == "retire":
             current.pop(path, None)
+        elif kind == "move":
+            old = parts[4][5:] if len(parts) > 4 and parts[4].startswith("from=") else None
+            if old is None or current.get(old) != digest:
+                raise ValueError(f"a move line must name a sealed file with the same seal: {line[:80]}")
+            current.pop(old)
+            current[path] = digest
         elif kind in ("seal", "reseal"):
             current[path] = digest
         else:
@@ -194,6 +206,24 @@ def main(argv):
             if not has_mark(path):
                 raise SystemExit(f"seal.py: {path} has no mark `human:<id>` in its frontmatter. Only the text of a person gets a seal.")
             print("sealed", append("seal", path, "")[:12], path)
+        return 0
+    if command == "move" and len(args) == 2:
+        old = os.path.relpath(os.path.abspath(args[0]), ROOT)
+        new = os.path.relpath(os.path.abspath(args[1]), ROOT)
+        if old not in current:
+            raise SystemExit(f"seal.py: {old} has no seal. Move it with git")
+        if body_hash(old) != current[old]:
+            raise SystemExit(f"seal.py: the text of {old} is not equal to its seal. Restore it first")
+        if os.path.exists(os.path.join(ROOT, new)):
+            raise SystemExit(f"seal.py: {new} is there")
+        os.makedirs(os.path.dirname(os.path.join(ROOT, new)) or ".", exist_ok=True)
+        done = git("mv", old, new)
+        if done.returncode:
+            os.rename(os.path.join(ROOT, old), os.path.join(ROOT, new))
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(LEDGER, "a", encoding="utf-8") as handle:
+            handle.write("\t".join([now, "move", current[old], new, "from=" + old]) + "\n")
+        print("moved", current[old][:12], old, "->", new)
         return 0
     if command in ("reseal", "retire") and len(args) == 1:
         path = os.path.relpath(os.path.abspath(args[0]), ROOT)

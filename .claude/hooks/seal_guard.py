@@ -36,6 +36,10 @@ def sealed_paths(root):
                 continue
             if parts[1] == "retire":
                 current.pop(parts[3], None)
+            elif parts[1] == "move":
+                if len(parts) > 4 and parts[4].startswith("from="):
+                    current.pop(parts[4][5:], None)
+                current[parts[3]] = parts[2]
             else:
                 current[parts[3]] = parts[2]
     return current

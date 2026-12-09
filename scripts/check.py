@@ -14,7 +14,8 @@ The checks:
  3. links    Each relative Markdown link of the repository resolves.
  4. sources  Each footnote of a page names a source of its frontmatter, and
              each source path resolves. A page that only the owner decides
-             cites a statement.
+             cites a statement, or states in `x-<producer>-unsourced` why it
+             cites none.
  5. build    Each derived block is current (scripts/build.py --check).
  6. seals    No agent changed the text of a person (scripts/seal.py check).
  7. board    The posts of the agents (scripts/board.py check).
@@ -22,6 +23,9 @@ The checks:
  9. linear   Each initiative page and project page agrees with Linear
              (scripts/linear.py check). With no LINEAR_API_KEY, only the form
              of the binding is checked.
+
+An instance adds its own checks with the key `checks` of kinds.yaml: a list
+of [name, script of scripts/, argument, ...].
 
 The validator is not in this repository. The script uses the copy at the
 commit OKF_PLUGIN_REF, in .cache/okf-plugin, which git ignores. If the copy is
@@ -167,7 +171,7 @@ def links(_cfg):
 
 
 def sources(cfg):
-    errors, count = [], 0
+    errors, count, unsourced = [], 0, []
     bundle, pages = cfg["bundle"], ctx.concepts(cfg)
     for path, (front, body, role, kind, _slug) in sorted(pages.items()):
         where = f"{bundle}/{path}"
@@ -189,10 +193,13 @@ def sources(cfg):
         spec = cfg["kinds"].get(kind) or {}
         if role == "page" and spec.get("authority") == "owner" and front.get("status") != "deprecated":
             open_decision = kind == "decisions" and front.get("status") == "draft"
-            if not open_decision and not any(c.startswith("statements/") for c in cited):
+            if front.get(f"x-{cfg['producer']}-unsourced"):
+                unsourced.append(where)
+            elif not open_decision and not any(c.startswith("statements/") for c in cited):
                 errors.append(f"{where}: a page of `{kind}/` changes only on a statement of the owner. "
                               f"Cite a page of `statements/` in `sources`")
-    return errors, f"{count} footnotes"
+    note = f", {len(unsourced)} pages of the inquiry cite no statement and say why" if unsourced else ""
+    return errors, f"{count} footnotes{note}"
 
 
 def divide(cfg):
@@ -238,7 +245,9 @@ CHECKS = (
 def main():
     cfg = ctx.config()
     failed = []
-    for name, check in CHECKS:
+    # An instance adds its own checks in kinds.yaml: `checks: [[name, script, argument, ...], ...]`.
+    extra = tuple((item[0], script(*item[1:])) for item in cfg.get("checks") or [])
+    for name, check in CHECKS + extra:
         try:
             errors, summary = check(cfg)
         except Exception as error:  # a check that cannot run is a failed check
@@ -253,9 +262,9 @@ def main():
         if errors:
             failed.append(name)
     if failed:
-        print(f"\n{len(failed)} of {len(CHECKS)} checks failed: {', '.join(failed)}")
+        print(f"\n{len(failed)} of {len(CHECKS) + len(extra)} checks failed: {', '.join(failed)}")
         return 1
-    print(f"\n{len(CHECKS)} checks passed")
+    print(f"\n{len(CHECKS) + len(extra)} checks passed")
     return 0
 
 

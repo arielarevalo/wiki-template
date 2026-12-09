@@ -67,7 +67,7 @@ A page of these kinds is true because a source says so. Each reader can check it
 
 A page of these kinds is true because the owner says so.
 
-- An agent can write the words of such a page, but only from statements of the owner. The page cites a page of `statements/` in its `sources`. **[checked]**
+- An agent can write the words of such a page, but only from statements of the owner. The page cites a page of `statements/` in its `sources`. A page that cannot cite one states the reason in `x-wiki-unsourced`. **[checked]**
 - An agent must not change the meaning of such a page on its own judgment. When a different page disagrees with it, the agent tells the owner. **[judged]**
 - Each position is a core position. An agent can question one in a session. It does not rewrite one.
 - A **programme** is not the sum of its members. Its page holds the structure between them, in sections: the aims that it serves, the positions that it holds fixed, its questions in order, and the target, which is the result that would mean success. An aim and a programme are peers: a programme can serve more than one aim, and an aim can have more than one programme. **[judged]**
@@ -200,6 +200,7 @@ The words of a person are scarce. A rule that an agent must follow is not suffic
 - An agent that breaks a seal restores the file. It never makes a new seal for changed text. It puts its own text in a different file. **[checked]**
 - Only a person changes sealed text. The person edits the file, and then runs `python3 scripts/seal.py reseal <file>` in a terminal. The command needs a typed answer, so the shell of an agent cannot run it. `retire` ends a seal in the same way. **[blocked]**
 - An agent can add a first seal, with `python3 scripts/seal.py add <file>`, for a file that has the mark and no seal. That only adds protection.
+- An agent can move a sealed file, with `python3 scripts/seal.py move <old> <new>`. The seal of the new path is the seal of the old path, so the check proves that no word changed. **[checked]**
 - A seal stops an error, not an attack. An agent that works against these rules on purpose can change a script. Each change is in the history, where the owner can see it.
 
 ## 6. Deliverables
