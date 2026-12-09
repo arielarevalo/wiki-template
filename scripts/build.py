@@ -143,6 +143,7 @@ def main(argv):
             continue
         stale.append(path)
         if "--check" not in argv:
+            os.makedirs(os.path.dirname(full), exist_ok=True)  # a kind with no page yet
             with open(full, "w", encoding="utf-8") as handle:
                 handle.write(text)
     if "--check" in argv:
