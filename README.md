@@ -40,8 +40,11 @@ python3 scripts/check.py
 
 `init.py` writes your bindings in [`wiki.yaml`](wiki.yaml), replaces this README with one for your wiki, and removes the `LICENSE` file, because the license of the template is not the license of your content. Keep your wiki private unless you mean to publish it.
 
+Leave out `--workspace` if you have no Linear workspace yet. The table of bindings then says "None yet", and [Connect Linear](#connect-linear) says how to add one later.
+
 ### Connect Linear
 
+- To add a workspace after `init.py`, write its URL key in `linear.workspace` of [`wiki.yaml`](wiki.yaml), and run `python3 scripts/build.py`.
 - For an agent, [`.mcp.json`](.mcp.json) names the official Linear connector. Sign in from the session.
 - For the scripts and the workflow, put a personal API key in the environment variable `LINEAR_API_KEY`, and in a repository secret of the same name.
 
