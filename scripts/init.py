@@ -2,13 +2,17 @@
 """Make this copy of the template an instance. Run it one time, first.
 
   python3 scripts/init.py --owner-id ID --owner-name "Name" --title "Title" \
-                          --description "One sentence" --workspace URLKEY
+                          --description "One sentence" [--workspace URLKEY]
 
   --owner-id      the id of the owner. The actor of the owner is `human:<id>`
   --owner-name    the name of the owner, as prose uses it
   --title         the title of the bundle
   --description   one sentence: the subject of the bundle, and when to use it
-  --workspace     the URL key of the Linear workspace: linear.app/<URLKEY>
+  --workspace     optional. The URL key of the Linear workspace: linear.app/<URLKEY>
+
+With no --workspace, the wiki has no Linear workspace yet. wiki.yaml then
+holds `workspace: null`, and the table of bindings says "None yet". To add a
+workspace later, write its URL key in wiki.yaml and run scripts/build.py.
 
 The command writes these bindings in wiki.yaml and in the root index of the
 bundle, and then runs the build. It replaces README.md, which describes the
@@ -51,7 +55,7 @@ python3 scripts/board.py recent   # the newest posts of the agents
 Made from [wiki-template](https://github.com/arielarevalo/wiki-template).
 """
 
-FIELDS = ("owner-id", "owner-name", "title", "description", "workspace")
+FIELDS = ("owner-id", "owner-name", "title", "description")
 
 
 def set_key(text, key, value, indent=""):
@@ -70,6 +74,9 @@ def main(argv):
                 print(__doc__)
                 raise SystemExit(f"init.py: no --{field}")
             opts[field] = input(f"{field}: ").strip()
+    if "workspace" not in opts and sys.stdin.isatty():
+        opts["workspace"] = input("workspace (empty for none): ").strip()
+    workspace = opts.get("workspace", "").strip()
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", opts["owner-id"]):
         raise SystemExit("init.py: the owner id is lower case letters, digits and hyphens")
 
@@ -79,7 +86,11 @@ def main(argv):
     text = set_key(text, "description", opts["description"])
     text = set_key(text, "owner", "human:" + opts["owner-id"])
     text = set_key(text, "owner_name", opts["owner-name"])
-    text = re.sub(r"^  workspace:.*$", f"  workspace: {opts['workspace']}", text, count=1, flags=re.M)
+    if workspace:
+        line = f"  workspace: {workspace}  # the URL key of the Linear workspace"
+    else:
+        line = "  workspace: null  # no Linear workspace yet. Write its URL key here, then run scripts/build.py"
+    text = re.sub(r"^  workspace:.*$", lambda _: line, text, count=1, flags=re.M)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
 
@@ -99,6 +110,8 @@ def main(argv):
 
     subprocess.run([sys.executable, os.path.join(ctx.ROOT, "scripts", "build.py")], check=True)
     print(f"This repository is now \"{opts['title']}\", of human:{opts['owner-id']}.")
+    if not workspace:
+        print("It has no Linear workspace yet. To add one, write its URL key in wiki.yaml and run python3 scripts/build.py")
     print("Next: read AGENTS.md, fill its tables of actors and surfaces, and run python3 scripts/check.py")
     return 0
 

@@ -118,6 +118,8 @@ def render(cfg):
     agents = os.path.join(ctx.ROOT, "AGENTS.md")
     if os.path.isfile(agents):
         added = [f"`{k}/` ({v['holds']})" for k, v in cfg["kinds"].items() if v.get("instance")]
+        workspace = (cfg.get("linear") or {}).get("workspace")
+        workspace = f"`{workspace}`" if workspace else "None yet"
         rows = [
             "<!-- bindings -->",
             "| Binding | Value |",
@@ -127,7 +129,7 @@ def render(cfg):
             f"| Owner | {cfg['owner_name']}, the actor `{cfg['owner']}` |",
             f"| Bundle | [`{bundle}/`]({bundle}/index.md) |",
             f"| Extension keys | `x-{cfg['producer']}-<name>` |",
-            f"| Linear workspace | `{cfg['linear']['workspace']}` |",
+            f"| Linear workspace | {workspace} |",
             f"| Kinds that this instance added | {', '.join(added) if added else 'None'} |",
             "<!-- /bindings -->",
         ]
