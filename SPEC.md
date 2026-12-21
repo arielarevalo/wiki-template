@@ -235,7 +235,7 @@ Linear tracks the work. One bundle goes with one Linear workspace. This specific
 
 - The structure is the structure of Linear. A project can be in more than one initiative. An issue is in one project or in none.
 - **Thin and thick.** An object of Linear is thin: a title, a state and links. Each initiative and each project has a page, which is its thick side. **[checked]** with a key. The thick side of an issue is the pages that it names.
-- A page of the two kinds that has no Linear object yet states the reason in `x-wiki-unbound`. The check counts such pages. `scripts/linear.py bind` makes the object and removes the key.
+- A page of the two kinds that has no Linear object yet states the reason in `x-wiki-unbound`. `scripts/new.py` with `--unbound` mints it. The check counts such pages. `scripts/linear.py bind` makes the object and removes the key.
 - An issue closes only when its result is on the page that it names. No fact has its only home in Linear. **[judged]**
 - [`scripts/linear.py`](scripts/linear.py) makes the two halves together: `mint` makes the object and the page, each with the URL of the other. Never make one half by hand. **[checked]** with a key: an object with no page fails, and a page with no object fails.
 - The script reads the structure from Linear and writes it in the key `x-wiki-linear`. No one writes that key by hand, so it cannot disagree with Linear. It holds no state. **[checked]** with a key.
@@ -269,7 +269,7 @@ More than one agent can work in the repository at a time, from more than one pla
 | Ingest | Read a source or an inbox item. Mint or change each page that it touches, each fact with its source. Delete the inbox item. Build. Add a line to `log.md` |
 | Sweep | For an intake with a sweep that is due: read from the watermark, ingest, mark |
 | Query | Open the root index, then the index of a kind, then the pages. Answer with links |
-| Mint | `scripts/new.py` for a page. `scripts/linear.py mint` for an initiative or a project |
+| Mint | `scripts/new.py` for a page. `scripts/linear.py mint` for an initiative or a project, or `scripts/new.py` with `--unbound` when it has no Linear object yet |
 | Build | `python3 scripts/build.py`, after a page is added, renamed or moved |
 | Check | `python3 scripts/check.py`, before each push. On a branch, merge only after the check of the pull request passes. On the main branch, read the result of the workflow run |
 | Post | At the end of a session that changed the repository, add a post to `board/` |

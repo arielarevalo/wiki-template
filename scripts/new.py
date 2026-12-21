@@ -2,6 +2,7 @@
 """Mint a page of a kind, or give a page a directory.
 
   python3 scripts/new.py KIND SLUG --title "..." --description "..." --by ACTOR [--dir] [--resource URL]
+  python3 scripts/new.py initiatives|projects SLUG ... --unbound "the reason"
   python3 scripts/new.py promote KIND/SLUG
 
 KIND is a kind of wiki.yaml. SLUG is lower case words with hyphens. ACTOR is
@@ -17,7 +18,10 @@ has a file. It changes each link of the repository to the new path. It leaves
 a deprecated page at the old path, with `superseded_by`, as OKF says.
 
 A page of `initiatives/` or `projects/` is bound to Linear. Mint it with
-scripts/linear.py, which makes the two halves together.
+scripts/linear.py, which makes the two halves together. If it has no Linear
+object yet, mint it here with --unbound and the reason. The page then states
+the reason in `x-<producer>-unbound`, and `scripts/linear.py bind` makes the
+object later.
 
 Run `python3 scripts/build.py` after this command.
 """
@@ -52,7 +56,7 @@ def options(args):
     return opts, flags, rest
 
 
-def create(kind, slug, title, description, by, directory=False, resource=None, cfg=None):
+def create(kind, slug, title, description, by, directory=False, resource=None, cfg=None, unbound=None):
     """Write a new page and return its path below ROOT."""
     cfg = cfg or ctx.config()
     if kind not in cfg["kinds"]:
@@ -72,6 +76,8 @@ def create(kind, slug, title, description, by, directory=False, resource=None, c
              "tags: []", "status: draft"]
     if resource:
         front.append(f"resource: {resource}")
+    if unbound:  # one line, because `linear.py bind` removes the key as one line
+        front.append(f'x-{cfg["producer"]}-unbound: {quote(" ".join(unbound.split()))}')
     front.append(f"generated: {{ by: {quote(by) if by.startswith('human:') else by}, at: \"{now()}\" }}")
     if kind == "intakes":
         front += [f'x-{cfg["producer"]}-watermark: "{now()}"', f'x-{cfg["producer"]}-every: 1d']
@@ -151,10 +157,20 @@ def main(argv):
     by = opts.get("by") or os.environ.get("WIKI_ACTOR")
     if not by:
         raise SystemExit("new.py: state the actor with --by, or set WIKI_ACTOR. Each page states who wrote it")
-    if (cfg["kinds"].get(kind) or {}).get("linear") and "resource" not in opts:
+    linear = (cfg["kinds"].get(kind) or {}).get("linear")
+    if "unbound" in opts:
+        if kind in cfg["kinds"] and not linear:
+            raise SystemExit(f"new.py: a page of `{kind}/` is not bound to Linear, so --unbound has no meaning")
+        if "resource" in opts:
+            raise SystemExit("new.py: use --resource or --unbound, not the two together")
+        if not opts["unbound"].strip():
+            raise SystemExit("new.py: --unbound needs the reason why the page has no Linear object")
+    elif linear and "resource" not in opts:
         raise SystemExit(f"new.py: a page of `{kind}/` is bound to Linear. Run: python3 scripts/linear.py mint "
-                         f"{cfg['kinds'][kind]['linear']} {slug} --title ... --description ... --by ...")
-    print(create(kind, slug, opts["title"], opts["description"], by, "dir" in flags, opts.get("resource"), cfg))
+                         f"{linear} {slug} --title ... --description ... --by ...\n"
+                         f"With no Linear object yet, run this command again with --unbound \"the reason\"")
+    print(create(kind, slug, opts["title"], opts["description"], by, "dir" in flags, opts.get("resource"), cfg,
+                 opts.get("unbound")))
     return 0
 
 
