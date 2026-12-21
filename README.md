@@ -91,6 +91,7 @@ Add your own kinds in `wiki.yaml`. [`SPEC.md`](SPEC.md) has the full rules.
 python3 scripts/new.py KIND SLUG --title "..." --description "..." --by ACTOR   # mint a page
 python3 scripts/new.py promote KIND/SLUG   # give a page a directory, for its first file
 python3 scripts/linear.py mint project SLUG --title "..." --description "..." --by ACTOR
+python3 scripts/new.py projects SLUG --title "..." --description "..." --by ACTOR --unbound "the reason"   # with no Linear object yet
 python3 scripts/build.py                   # the reverse links, the indexes, the table of bindings
 python3 scripts/check.py                   # every check
 python3 scripts/seal.py add FILE           # seal a new file of the text of a person
